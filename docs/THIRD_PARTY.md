@@ -47,7 +47,7 @@ NeuroRoute is original code. It relies on the third-party technologies listed be
 |---|---|
 | Groq Cloud (free tier) | hosted open-weight model inference (LPU) |
 | OpenRouter (free tier) | vision model inference |
-| Hugging Face Spaces (free tier) | live demo hosting |
+| Render (free web service) | live demo hosting |
 | GitHub | source repository |
 
 ## Development tools

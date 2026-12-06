@@ -192,7 +192,7 @@ NeuroRoute/
 ```
 
 ## Technology stack
-Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX bge-small) · scikit-learn · NumPy · React 18 · TypeScript · Vite · Tailwind · React Flow · Recharts · Docker · Render / Hugging Face Spaces (free tier). Models: open-weight LLMs on Groq's free tier (ALLaM 2 7B, gpt-oss-20b, gpt-oss-120b, Qwen 3.8 27B, Whisper v3 turbo), Gemma 4 vision via OpenRouter, and local Ollama fallbacks. Full list with licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX bge-small) · scikit-learn · NumPy · React 18 · TypeScript · Vite · Tailwind · React Flow · Recharts · Docker · Render (free tier). Models: open-weight LLMs on Groq's free tier (ALLaM 2 7B, gpt-oss-20b, gpt-oss-120b, Qwen 3.8 27B, Whisper v3 turbo), Gemma 4 vision via OpenRouter, and local Ollama fallbacks. Full list with licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
 
 ## Submission links
 - Source: https://github.com/Aanya2175/NeuroRoute

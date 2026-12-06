@@ -6,7 +6,7 @@ RUN npm ci
 COPY web/ ./
 RUN npm run build
 
-# --- runtime (Hugging Face Spaces / Render compatible)
+# --- runtime (served on Render)
 FROM python:3.11-slim
 ENV PYTHONUNBUFFERED=1 PORT=7860 HF_HOME=/app/.cache FASTEMBED_CACHE_PATH=/app/.cache/fastembed
 WORKDIR /app
