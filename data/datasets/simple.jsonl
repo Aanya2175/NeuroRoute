@@ -1,0 +1,50 @@
+{"id": "simple-chat-0", "category": "simple", "query": "Hi!", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-1", "category": "simple", "query": "Hello there", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-2", "category": "simple", "query": "Good morning!", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-3", "category": "simple", "query": "Hey, how are you?", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-4", "category": "simple", "query": "Thanks a lot!", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-5", "category": "simple", "query": "What's up?", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-6", "category": "simple", "query": "Good evening", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-7", "category": "simple", "query": "Can you help me with something?", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-8", "category": "simple", "query": "Nice to meet you", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-9", "category": "simple", "query": "Bye for now!", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-10", "category": "simple", "query": "How's your day going?", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-11", "category": "simple", "query": "Hi, who are you?", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-12", "category": "simple", "query": "Thank you so much", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-13", "category": "simple", "query": "Hello, are you there?", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-14", "category": "simple", "query": "Have a great day!", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-15", "category": "simple", "query": "Howdy!", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-chat-16", "category": "simple", "query": "Good night", "answer": "", "grader": "any", "split": "train"}
+{"id": "simple-chat-17", "category": "simple", "query": "Greetings!", "answer": "", "grader": "any", "split": "test"}
+{"id": "simple-fact-0", "category": "simple", "query": "What is the capital of Japan?", "answer": "Tokyo", "grader": "contains", "split": "test"}
+{"id": "simple-fact-1", "category": "simple", "query": "What is the capital of France?", "answer": "Paris", "grader": "contains", "split": "train"}
+{"id": "simple-fact-2", "category": "simple", "query": "What is the capital of Italy?", "answer": "Rome", "grader": "contains", "split": "test"}
+{"id": "simple-fact-3", "category": "simple", "query": "What is the capital of Egypt?", "answer": "Cairo", "grader": "contains", "split": "train"}
+{"id": "simple-fact-4", "category": "simple", "query": "What is the capital of Canada?", "answer": "Ottawa", "grader": "contains", "split": "test"}
+{"id": "simple-fact-5", "category": "simple", "query": "What color is the sky on a clear day?", "answer": "blue", "grader": "contains", "split": "test"}
+{"id": "simple-fact-6", "category": "simple", "query": "What is the chemical symbol for water?", "answer": "H2O", "grader": "contains", "split": "train"}
+{"id": "simple-fact-7", "category": "simple", "query": "How many days are in a week?", "answer": "seven", "grader": "contains", "split": "test"}
+{"id": "simple-fact-8", "category": "simple", "query": "What planet do we live on?", "answer": "Earth", "grader": "contains", "split": "test"}
+{"id": "simple-fact-9", "category": "simple", "query": "What is the largest ocean on Earth?", "answer": "Pacific", "grader": "contains", "split": "test"}
+{"id": "simple-fact-10", "category": "simple", "query": "Which animal says meow?", "answer": "cat", "grader": "contains", "split": "train"}
+{"id": "simple-fact-11", "category": "simple", "query": "What is the opposite of hot?", "answer": "cold", "grader": "contains", "split": "train"}
+{"id": "simple-fact-12", "category": "simple", "query": "What is the capital of Germany?", "answer": "Berlin", "grader": "contains", "split": "train"}
+{"id": "simple-fact-13", "category": "simple", "query": "What is the capital of Spain?", "answer": "Madrid", "grader": "contains", "split": "train"}
+{"id": "simple-fact-14", "category": "simple", "query": "What is the freezing point of water in Celsius?", "answer": "0", "grader": "contains", "split": "test"}
+{"id": "simple-fact-15", "category": "simple", "query": "Who wrote Romeo and Juliet?", "answer": "Shakespeare", "grader": "contains", "split": "test"}
+{"id": "simple-fact-16", "category": "simple", "query": "What gas do humans breathe in to live?", "answer": "oxygen", "grader": "contains", "split": "test"}
+{"id": "simple-fact-17", "category": "simple", "query": "What is the capital of India?", "answer": "New Delhi", "grader": "contains", "split": "train"}
+{"id": "simple-fact-18", "category": "simple", "query": "What is the largest planet in our solar system?", "answer": "Jupiter", "grader": "contains", "split": "test"}
+{"id": "simple-fact-19", "category": "simple", "query": "How many continents are there?", "answer": "7", "grader": "contains", "split": "test"}
+{"id": "simple-arith-0", "category": "simple", "query": "What is 45 + 27?", "answer": "72", "grader": "numeric", "split": "train"}
+{"id": "simple-arith-1", "category": "simple", "query": "What is 9 times 8?", "answer": "72", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-2", "category": "simple", "query": "What is 100 - 37?", "answer": "63", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-3", "category": "simple", "query": "What is 12 + 15?", "answer": "27", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-4", "category": "simple", "query": "What is 144 divided by 12?", "answer": "12", "grader": "numeric", "split": "train"}
+{"id": "simple-arith-5", "category": "simple", "query": "What is 7 * 6?", "answer": "42", "grader": "numeric", "split": "train"}
+{"id": "simple-arith-6", "category": "simple", "query": "What is 81 - 19?", "answer": "62", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-7", "category": "simple", "query": "Compute 33 + 66.", "answer": "99", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-8", "category": "simple", "query": "What is 15 times 4?", "answer": "60", "grader": "numeric", "split": "train"}
+{"id": "simple-arith-9", "category": "simple", "query": "What is 250 + 175?", "answer": "425", "grader": "numeric", "split": "test"}
+{"id": "simple-arith-10", "category": "simple", "query": "What is 56 divided by 8?", "answer": "7", "grader": "numeric", "split": "train"}
+{"id": "simple-arith-11", "category": "simple", "query": "What is 1000 - 1?", "answer": "999", "grader": "numeric", "split": "test"}

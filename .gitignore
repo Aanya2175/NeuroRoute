@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+web/node_modules/
+web/dist/
+.pytest_cache/
+*.log
+*.log
+pip_install.log
+demo/screens/
