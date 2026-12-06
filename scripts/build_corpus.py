@@ -16,7 +16,7 @@ import faiss  # noqa: E402
 from datasets import load_dataset  # noqa: E402
 
 from neuroroute.config import DATA_DIR, EMBED_MODEL, INDEX_DIR  # noqa: E402
-from neuroroute.embeddings import embed  # noqa: E402
+from neuroroute.runtime.embeddings import embed  # noqa: E402
 
 SEED, N_Q, N_DISTRACT = 7, 150, 350
 N_DISTRACT_USED = 100  # distractor questions whose paragraphs enter the corpus (CPU embedding budget)

@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 COPY --from=web /web/dist ./web/dist
 # pre-download the embedding model so the first request is fast
-RUN python -c "from neuroroute.embeddings import embed; embed(['warmup'])" || true
+RUN python -c "from neuroroute.runtime.embeddings import embed; embed(['warmup'])" || true
 RUN useradd -m app && chown -R app /app
 USER app
 EXPOSE 7860

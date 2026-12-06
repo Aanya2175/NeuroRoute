@@ -15,7 +15,7 @@ flowchart LR
     FB -.-> GG
 ```
 
-## 1. Complexity Estimator (`neuroroute/estimator.py`)
+## 1. Complexity Estimator (`neuroroute/routing/estimator.py`)
 
 | Layer | What | Cost |
 |---|---|---|
@@ -24,7 +24,7 @@ flowchart LR
 
 Output: `ComplexityProfile{difficulty, risk, needs_retrieval, needs_tool, task_type, tool_hint, risk_domain, modalities, signals}`. Every signal is kept in the profile, so routing decisions can be explained.
 
-## 2. Model/Tool Graph Generation (`neuroroute/planner.py`, `neuroroute/policy.py`)
+## 2. Model/Tool Graph Generation (`neuroroute/routing/planner.py`, `neuroroute/routing/policy.py`)
 
 **Components** (registry in `neuroroute/components/`, referenced by key):
 
@@ -65,7 +65,7 @@ An audio input adds a `speech→text` node at the head of any pathway.
 - Retrieval, vision and STT results are memoised within a request, so an escalation reuses them for free.
 - Events (`estimate`, `plan`, `node_start/end`, `confidence`, `escalate`, `final`) stream to the UI over SSE.
 
-## 4. Confidence Check (`neuroroute/confidence.py`)
+## 4. Confidence Check (`neuroroute/scoring/confidence.py`)
 Signals, each in [0, 1], and only the ones the pathway produced: self-consistency, cross-model agreement, tool agreement, verifier verdict, retrieval support (top similarity + lexical grounding of the answer in the passages), hedging language, answer format, and a tier/difficulty prior. They are combined by weighted mean, blended with a **logistic calibrator fitted on the train split**.
 Hard gates: high-risk without verification can't pass; a confident verifier rejection caps the score.
 

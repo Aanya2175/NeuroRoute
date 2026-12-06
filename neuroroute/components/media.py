@@ -1,7 +1,7 @@
 """Vision and audio components."""
 from __future__ import annotations
 
-from ..providers import chat, resolve, transcribe
+from ..runtime.providers import chat, resolve, transcribe
 from ..types import NodeResult, NodeSpec
 from .base import ExecContext, register
 

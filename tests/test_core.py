@@ -1,10 +1,10 @@
 """Offline tests of NeuroRoute's routing core (no network)."""
-from neuroroute.answers import answers_agree, extract_final
-from neuroroute.confidence import assess
+from neuroroute.scoring.answers import answers_agree, extract_final
+from neuroroute.scoring.confidence import assess
 from neuroroute.engine import critical_path_ms
-from neuroroute.estimator import heuristic_profile
-from neuroroute.planner import PATHWAYS, build_graph
-from neuroroute.policy import DIM, LinUCBPolicy, context_vector
+from neuroroute.routing.estimator import heuristic_profile
+from neuroroute.routing.planner import PATHWAYS, build_graph
+from neuroroute.routing.policy import DIM, LinUCBPolicy, context_vector
 from neuroroute.types import (ComplexityProfile, InferenceRequest, NodeResult, TaskType)
 
 
@@ -91,7 +91,7 @@ def test_critical_path_excludes_parallel_sum():
 
 
 def test_bandit_learns_preference(tmp_path, monkeypatch):
-    import neuroroute.policy as pol
+    import neuroroute.routing.policy as pol
     monkeypatch.setattr(pol, "POLICY_PATH", tmp_path / "p.json")
     b = LinUCBPolicy(["cheap", "big"])
     easy = context_vector(prof("What is the capital of Japan?"))

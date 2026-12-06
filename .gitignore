@@ -1,23 +1,26 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# secrets
 .env
+
+# frontend build
 web/node_modules/
 web/dist/
-.pytest_cache/
-*.log
-*.log
-pip_install.log
-demo/screens/
-deck/node_modules/
-demo/video/*.webm
-scenarios.log
-demo_record.log
-server.log
 
-# media / presentation artifacts are kept out of git (deck goes to Google Drive)
+# logs and scratch output
+*.log
+*.err
+
+# presentation, demo and planning material (kept locally, not part of the codebase)
+deck/
+demo/
+deploy/
+PROJECT_REFERENCE.md
+PROJECT_CONTEXT.md
+AGENTS.md
 *.pptx
 ~$*
-deck/assets/
-demo/video/
-*.err

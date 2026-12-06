@@ -11,9 +11,9 @@ import threading
 from collections import Counter, deque
 from typing import Optional
 
-from .components.base import META
-from .config import DATA_DIR
-from .types import InferenceResponse, NodeResult
+from ..components.base import META
+from ..config import DATA_DIR
+from ..types import InferenceResponse, NodeResult
 
 COSTMODEL_PATH = DATA_DIR / "cost_model.json"
 _ALPHA = 0.2

@@ -21,8 +21,8 @@ from typing import Optional
 
 import numpy as np
 
-from .config import ESTIMATOR_PATH
-from .types import ComplexityProfile, InferenceRequest, TaskType
+from ..config import ESTIMATOR_PATH
+from ..types import ComplexityProfile, InferenceRequest, TaskType
 
 GREETING = re.compile(r"^\s*(hi|hello|hey|thanks|thank you|good (morning|evening|night)|how are you|who are you|what can you do)\b", re.I)
 MCQ = re.compile(r"(^|\n)\s*\(?[A-D][).:]\s", re.M)
@@ -164,7 +164,7 @@ class ComplexityEstimator:
         prof = heuristic_profile(req)
         if self.model is not None and req.query and prof.task_type not in (TaskType.VISION, TaskType.CHAT):
             try:
-                from .embeddings import embed_one
+                from ..runtime.embeddings import embed_one
                 emb = embed_one(req.query)
                 x = np.concatenate([feature_vector(prof), emb])[None, :]
                 p_small_ok = float(self.model["small_ok"].predict_proba(x)[0, 1])

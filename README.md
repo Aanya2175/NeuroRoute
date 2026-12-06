@@ -5,7 +5,7 @@
 <!-- RESULTS_HEADLINE -->
 > **Measured live on 63 paired held-out questions:** NeuroRoute (full action space, verification and tools) reaches **82.5% accuracy** vs **79.4%** for an always-large pipeline. It spends more per request ($0.00030 vs $0.00019) because high-risk items always get verified. In a trace-driven replay on 100 items, the same router run as a cheap-first cascade matches the large model's 76% at **9% lower cost** (τ=0.65).
 
-**Live demo:** _see Submission links below_ · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI & model details](docs/AI_DETAILS.md) · [API](docs/API_CONTRACT.md) · [Third-party disclosure](docs/THIRD_PARTY.md)
+**Live demo:** [neuroroute-09cb.onrender.com](https://neuroroute-09cb.onrender.com) (free tier: the first load after idle takes ~1 min) · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI & model details](docs/AI_DETAILS.md) · [API](docs/API_CONTRACT.md) · [Deployment](docs/DEPLOYMENT.md) · [Third-party disclosure](docs/THIRD_PARTY.md)
 
 
 ## Pitch deck (interactive)
@@ -160,28 +160,41 @@ uvicorn api.server:app --port 8000                     # API + dashboard at http
 cd web && npm install && npm run dev                   # (optional) dashboard dev server on :5173
 python -m eval.run_benchmark --split test --limit 100 --tag main   # reproduce the comparison
 python -m eval.plots --tag main
+python -m eval.replay --tag main            # cost/accuracy frontier from recorded outcomes
+python -m eval.measure_scenarios --repeats 2 # token usage per scenario
+python -m eval.make_ai_details               # regenerate docs/AI_DETAILS.md and README results
+pytest -q
 ```
 Run without any API key by setting `NEUROROUTE_PROVIDERS=ollama` and pulling `llama3.2:3b` and `qwen2.5:1.5b` in Ollama.
 
 ## Repository layout
-| Path | What |
-|---|---|
-| `neuroroute/estimator.py` | Complexity Estimator (heuristic + learned heads) |
-| `neuroroute/planner.py` | pathway templates, eligibility, scoring, budget filter, escalation choice |
-| `neuroroute/policy.py` | LinUCB contextual bandit (self-optimisation) |
-| `neuroroute/engine.py` | async DAG executor + confidence/escalation loop + online learning |
-| `neuroroute/confidence.py` | multi-signal, calibrated confidence |
-| `neuroroute/components/` | LLM tiers, verifier, aggregator, retriever, tools, vision, audio |
-| `neuroroute/providers.py` · `config.py` | provider adapters, model catalog, prices |
-| `api/server.py` | FastAPI REST + SSE; serves the built dashboard |
-| `web/` | React + React Flow dashboard |
-| `eval/` · `scripts/` | benchmark harness, graders, plots · dataset/corpus builders, training |
-| `docs/` | architecture, AI details, API, third-party disclosure |
+```
+NeuroRoute/
+├── neuroroute/              # core engine (Python package)
+│   ├── engine.py            # orchestrator: async DAG executor, confidence/escalation loop, online learning
+│   ├── config.py            # model catalog, fallback chains, prices, engine constants
+│   ├── types.py             # Pydantic contracts (request, budget, graph, results, trace)
+│   ├── routing/             # estimator.py · planner.py (12 pathways, budget filter) · policy.py (LinUCB bandit)
+│   ├── scoring/             # confidence.py (8 calibrated signals) · answers.py (extraction, agreement)
+│   ├── runtime/             # providers.py (Groq/OpenRouter/Gemini/Anthropic/Ollama, rate limits, failover)
+│   │                        # telemetry.py (cost model) · embeddings.py · sandbox.py
+│   └── components/          # llm, verifier, aggregator, retriever, tools, vision, audio
+├── api/                     # FastAPI REST + SSE server; serves the built dashboard
+├── web/                     # React + TypeScript + React Flow dashboard
+├── scripts/                 # data and training pipeline: build_corpus · build_datasets · train_router
+├── eval/                    # benchmark harness, graders, summaries, plots, replay, scenario + docs generators
+│   └── results/             # measured results (JSON/JSONL) and figures
+├── data/                    # trained artifacts, benchmark datasets, FAISS index
+├── tests/                   # unit and integration tests (pytest)
+├── docs/                    # architecture, AI details, API contract, deployment, third-party disclosure
+├── Dockerfile · render.yaml # container image and Render blueprint
+└── requirements.txt · .env.example
+```
 
 ## Technology stack
 Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX bge-small) · scikit-learn · NumPy · React 18 · TypeScript · Vite · Tailwind · React Flow · Recharts · Docker · Render / Hugging Face Spaces (free tier). Models: open-weight LLMs on Groq's free tier (ALLaM 2 7B, gpt-oss-20b, gpt-oss-120b, Qwen 3.8 27B, Whisper v3 turbo), Gemma 4 vision via OpenRouter, and local Ollama fallbacks. Full list with licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
 
 ## Submission links
 - Source: https://github.com/Aanya2175/NeuroRoute
-- Live demo: deploy free on Render in one click with `render.yaml` (see [deploy/DEPLOY.md](deploy/DEPLOY.md))
+- Live demo: https://neuroroute-09cb.onrender.com (Render free tier; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
 - Demo video: _to be added_

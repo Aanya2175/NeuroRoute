@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from neuroroute.components import tools  # noqa: F401,E402
 from neuroroute.components.base import REGISTRY, ExecContext  # noqa: E402
-from neuroroute.sandbox import run_program, safe_eval_expr  # noqa: E402
+from neuroroute.runtime.sandbox import run_program, safe_eval_expr  # noqa: E402
 from neuroroute.types import InferenceRequest, NodeSpec  # noqa: E402
 
 

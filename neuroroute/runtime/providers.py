@@ -13,7 +13,7 @@ from typing import Optional
 
 import httpx
 
-from .config import (ALLOWED_PROVIDERS, CATALOG, OLLAMA_URL, PROVIDER_ENV,
+from ..config import (ALLOWED_PROVIDERS, CATALOG, OLLAMA_URL, PROVIDER_ENV,
                      STT_CATALOG, ModelSpec)
 
 OPENAI_COMPAT_BASE = {

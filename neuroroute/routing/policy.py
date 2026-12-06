@@ -16,8 +16,8 @@ import threading
 
 import numpy as np
 
-from .config import ENGINE, POLICY_PATH
-from .types import ComplexityProfile, TaskType
+from ..config import ENGINE, POLICY_PATH
+from ..types import ComplexityProfile, TaskType
 
 TASKS = [t.value for t in TaskType]
 

@@ -8,7 +8,7 @@ import time
 import numpy as np
 
 from ..config import INDEX_DIR
-from ..embeddings import embed
+from ..runtime.embeddings import embed
 from ..types import NodeResult, NodeSpec
 from .base import ExecContext, register
 

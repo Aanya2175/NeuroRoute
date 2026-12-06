@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from typing import Callable, Optional
 
 from .policy import LinUCBPolicy, context_vector
-from .providers import resolve
-from .telemetry import CostModel
-from .types import ComplexityProfile, ConfidenceReport, ExecutionGraph, NodeSpec, TaskType
+from ..runtime.providers import resolve
+from ..runtime.telemetry import CostModel
+from ..types import ComplexityProfile, ConfidenceReport, ExecutionGraph, NodeSpec, TaskType
 
 N = NodeSpec
 

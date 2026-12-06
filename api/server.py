@@ -14,7 +14,7 @@ from neuroroute import __version__
 from neuroroute.components.base import META
 from neuroroute.config import EVAL_DIR, ROOT
 from neuroroute.engine import Engine, _response_view
-from neuroroute.providers import resolved_catalog
+from neuroroute.runtime.providers import resolved_catalog
 from neuroroute.types import InferenceRequest, TraceEvent
 
 logging.basicConfig(level=logging.INFO)

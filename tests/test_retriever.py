@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from neuroroute.config import DATA_DIR, INDEX_DIR
-from neuroroute.embeddings import embed, embed_one
+from neuroroute.runtime.embeddings import embed, embed_one
 
 
 def test_embed_shape_and_norm():

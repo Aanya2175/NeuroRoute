@@ -5,7 +5,7 @@ import threading
 
 import numpy as np
 
-from .config import EMBED_MODEL
+from ..config import EMBED_MODEL
 
 _model = None
 _lock = threading.Lock()

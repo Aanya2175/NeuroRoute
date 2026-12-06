@@ -7,12 +7,12 @@ from typing import Awaitable, Callable, Optional
 
 from .components import load_all
 from .components.base import ExecContext, run_component
-from .confidence import assess
+from .scoring.confidence import assess
 from .config import ENGINE, INDEX_DIR
-from .estimator import ComplexityEstimator
-from .planner import PATHWAYS, Planner
-from .policy import LinUCBPolicy, context_vector
-from .telemetry import CostModel, Stats
+from .routing.estimator import ComplexityEstimator
+from .routing.planner import PATHWAYS, Planner
+from .routing.policy import LinUCBPolicy, context_vector
+from .runtime.telemetry import CostModel, Stats
 from .types import (AttemptRecord, ExecutionGraph, InferenceRequest, InferenceResponse, NodeResult,
                     TraceEvent)
 
@@ -114,7 +114,7 @@ class Engine:
     # --------------------------------------------------------------------- run
     async def run_pathway(self, req: InferenceRequest, pathway: str) -> tuple[InferenceResponse, ExecutionGraph]:
         """Run exactly one pathway, without escalation or learning (used for offline training)."""
-        from .planner import build_graph
+        from .routing.planner import build_graph
         profile = self.estimator.estimate(req)
         ctx = ExecContext(request=req, profile=profile)
         g = build_graph(pathway, profile, 1, bool(req.audio_b64))

@@ -37,10 +37,10 @@ import numpy as np  # noqa: E402
 
 from eval.graders import grade  # noqa: E402
 from neuroroute.config import DATA_DIR, ESTIMATOR_PATH, EVAL_DIR  # noqa: E402
-from neuroroute.confidence import CALIBRATOR_PATH  # noqa: E402
+from neuroroute.scoring.confidence import CALIBRATOR_PATH  # noqa: E402
 from neuroroute.engine import Engine  # noqa: E402
-from neuroroute.estimator import feature_vector, heuristic_profile  # noqa: E402
-from neuroroute.policy import LinUCBPolicy, context_vector  # noqa: E402
+from neuroroute.routing.estimator import feature_vector, heuristic_profile  # noqa: E402
+from neuroroute.routing.policy import LinUCBPolicy, context_vector  # noqa: E402
 from neuroroute.types import Budget, InferenceRequest  # noqa: E402
 
 OUT = EVAL_DIR / "results"
@@ -104,7 +104,7 @@ async def explore(eng: Engine, jobs: list[tuple[dict, str]], concurrency: int) -
 def fit(eng: Engine, log: list[dict]) -> dict:
     from sklearn.linear_model import LogisticRegression
     import joblib
-    from neuroroute.embeddings import embed
+    from neuroroute.runtime.embeddings import embed
 
     t_fit = time.time()
     log = [r for r in log if "answer_ok" not in r["signals"]]
