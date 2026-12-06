@@ -5,7 +5,7 @@
 <!-- RESULTS_HEADLINE -->
 > **Measured live on 63 paired held-out questions:** NeuroRoute (full action space, verification and tools) reaches **82.5% accuracy** vs **79.4%** for an always-large pipeline. It spends more per request ($0.00030 vs $0.00019) because high-risk items always get verified. In a trace-driven replay on 100 items, the same router run as a cheap-first cascade matches the large model's 76% at **9% lower cost** (τ=0.65).
 
-**Live demo:** [neuroroute-09cb.onrender.com](https://neuroroute-09cb.onrender.com) (free tier: the first load after idle takes ~1 min) · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI & model details](docs/AI_DETAILS.md) · [API](docs/API_CONTRACT.md) · [Deployment](docs/DEPLOYMENT.md) · [Third-party disclosure](docs/THIRD_PARTY.md)
+**Live demo:** [neuroroute-09cb.onrender.com](https://neuroroute-09cb.onrender.com) (free tier: the first load after idle takes ~1 min) · **Demo video:** [youtu.be/M2VBcfbAtII](https://youtu.be/M2VBcfbAtII) · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI & model details](docs/AI_DETAILS.md) · [API](docs/API_CONTRACT.md) · [Deployment](docs/DEPLOYMENT.md) · [Third-party disclosure](docs/THIRD_PARTY.md)
 
 
 ## Pitch deck (interactive)
@@ -197,4 +197,4 @@ Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX 
 ## Submission links
 - Source: https://github.com/Aanya2175/NeuroRoute
 - Live demo: https://neuroroute-09cb.onrender.com (Render free tier; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
-- Demo video: _to be added_
+- Demo video: https://youtu.be/M2VBcfbAtII

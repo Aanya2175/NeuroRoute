@@ -36,7 +36,7 @@ Seeded 40/60 train/test split. The benchmark uses a category-balanced 100-item s
 
 ## Fine-tuning and training
 **No LLM was fine-tuned.** NeuroRoute learns the *control plane* instead:
-1. **Router policy:** a LinUCB contextual bandit, one ridge model per pathway over an 18-d context vector. Trained counterfactually: each train question runs through several candidate pathways, and every run is graded against ground truth with reward = correct − 0.4·cost/$0.002 − 0.25·latency/4 s. It is updated online in production from calibrated confidence.
+1. **Router policy:** a LinUCB contextual bandit, one ridge model per pathway over a 14-d context vector (bias, difficulty, risk, retrieval need, tool need, difficulty×risk, 8 task one-hots). Trained counterfactually: each train question runs through several candidate pathways, and every run is graded against ground truth with reward = correct − 0.4·cost/$0.002 − 0.25·latency/4 s. It is updated online in production from calibrated confidence.
 2. **Complexity estimator heads:** logistic regressions on 19 lexical features plus a 384-d bge-small embedding. They predict *P(the small model is enough)* and *P(retrieval is needed)*.
 3. **Confidence calibrator:** a logistic regression from the confidence signals to observed correctness. Coefficients: `{"cross_model": 0.603, "format": 0.8644, "hedging": 0.1905, "prior": 0.7906, "retrieval_support": 0.2468, "self_consistency": -0.4152, "tool_agreement": 1.4348, "verifier": 1.2575}`.
 
