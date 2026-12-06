@@ -94,8 +94,8 @@ Teams may use publicly available APIs, SDKs, open-source libraries, frameworks, 
 | O4 | Key features | README + deck | ✅ |
 | O5 | Technology stack | README + `docs/THIRD_PARTY.md` + deck | ✅ |
 | O6 | Technical architecture or workflow | `docs/ARCHITECTURE.md` + diagram + deck §03 | ✅ |
-| O7 | GitHub/source repository | https://github.com/Aanya2175/NeuroRoute (user pushes: local credential is a different account) | ⏳ |
-| O8 | Live demo | Hugging Face Space (Docker), see `deploy/DEPLOY.md`; needs the user's HF account | ⏳ |
+| O7 | GitHub/source repository | https://github.com/Aanya2175/NeuroRoute | ✅ |
+| O8 | Live demo | Render free (render.yaml), see `deploy/DEPLOY.md`; user connects the repo | ⏳ |
 | O9 | Demo video | `demo/video/neuroroute_demo.mp4` + `demo/DEMO_SCRIPT.md` | ✅ |
 | O10 | Project documentation | `README.md`, `docs/` | ✅ |
 | O11 | AI, model and dataset details | `docs/AI_DETAILS.md` + deck §04 and AI checklist | ✅ |
@@ -210,3 +210,6 @@ Build the deck in this order. After the five sections, add the AI-track checklis
 | 2026-12-06 | Daily-quota failover: a 429 "per day" marks the model exhausted and re-resolves the tier (large → qwen3.8-27b → nemotron:free) | Keep the live demo working |
 | 2026-12-06 | Added a trace-driven replay (`eval/replay.py`): threshold sweep over recorded small/RAG/large outcomes on all 100 test items gives the cost/accuracy frontier | Honest cost evidence without new API calls |
 | 2026-12-06 | Results framing: live, +3.2 pts accuracy vs fixed large at higher cost; replay, equal accuracy at −9% cost or −2 pts at −31% cost | Report what was measured |
+| 2026-12-06 | Deck (.pptx) and demo video stay out of git; the deck goes to Google Drive, and the README carries an interactive deck section | User |
+| 2026-12-06 | Live demo host: Render free web service via render.yaml (about 220 MB RAM fits 512 MB). HF Docker on CPU basic is the alternative | User: no paid hosting |
+| 2026-12-06 | Deck restyled to neo-brutalist with clickable agenda and nav tabs (Google-Slides-safe hyperlinks) | User |
