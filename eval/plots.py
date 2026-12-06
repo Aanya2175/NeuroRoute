@@ -14,13 +14,13 @@ from eval.summarize import MODE_ORDER, RESULTS, load_rows  # noqa: E402
 
 BRAND = "#6D28D9"
 GREYS = {"fixed_small": "#9CA3AF", "fixed_large": "#4B5563", "fixed_rag": "#6B7280", "fixed_ensemble": "#D1D5DB"}
-LABELS = {"adaptive": "NeuroRoute", "fixed_small": "Fixed small", "fixed_large": "Fixed large",
+LABELS = {"adaptive": "NeuroRoute", "adaptive_eco": "NeuroRoute (eco)", "fixed_small": "Fixed small", "fixed_large": "Fixed large",
           "fixed_rag": "Fixed RAG", "fixed_ensemble": "Fixed ensemble"}
 FS = (16, 9)
 
 
 def col(m):
-    return BRAND if m == "adaptive" else GREYS.get(m, "#9CA3AF")
+    return BRAND if m == "adaptive" else "#A78BFA" if m == "adaptive_eco" else GREYS.get(m, "#9CA3AF")
 
 
 def style():

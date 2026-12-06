@@ -3,8 +3,88 @@
 > **Every input gets its own compute path.** NeuroRoute estimates how hard and how risky a request is. It then designs a graph of models and tools for that request, runs it, checks its own confidence, and escalates only when needed. A contextual bandit learns from the cost and quality of every decision.
 
 <!-- RESULTS_HEADLINE -->
+> **Measured live on 63 paired held-out questions:** NeuroRoute (full action space, verification and tools) reaches **82.5% accuracy** vs **79.4%** for an always-large pipeline. It spends more per request ($0.00030 vs $0.00019) because high-risk items always get verified. In a trace-driven replay on 100 items, the same router run as a cheap-first cascade matches the large model's 76% at **9% lower cost** (τ=0.65).
 
 **Live demo:** _see Submission links below_ · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI & model details](docs/AI_DETAILS.md) · [API](docs/API_CONTRACT.md) · [Third-party disclosure](docs/THIRD_PARTY.md)
+
+
+## Pitch deck (interactive)
+> The slides, as a clickable README. Open a section to expand it. Every number comes from `eval/results/`.
+
+**Jump to:** [01 Basic info](#01-basic-info) · [02 Problem](#02-problem--context) · [03 Solution](#03-solution-overview) · [04 AI](#04-ai) · [05 Impact & demo](#05-impact--demo) · [AI checklist](#ai-track-checklist)
+
+### 01 Basic info
+<details><summary><b>Open</b></summary>
+
+| | |
+|---|---|
+| Project | **NeuroRoute: Self-Optimizing AI Inference Architecture** |
+| Track | AI |
+| Team / ID | _see submission form_ |
+| One line | Every input gets its own compute path: small when it can be, verified when it must be. |
+</details>
+
+### 02 Problem & context
+<details><summary><b>Open</b></summary>
+
+- **Problem:** fixed `Input → Model → Output` pipelines spend the same compute on a greeting as on a legal question. They either overspend on every request (always large) or under-serve the hard and risky ones (always small, never verified).
+- **Who feels it:** ML-platform teams serving LLM features at scale; copilots and support bots with mixed traffic; health, legal and finance products that need verification on risky answers.
+- **Why it matters:** inference is the recurring cost of AI products. Routing each request to just enough compute, and checking only what is risky, controls both spend and error rate.
+- **Mapped challenge:** the seven decisions in the brief (model, retrieval, vision/audio, tool, verification, budget, stopping) are each made per request. See [the table below](#the-solution).
+</details>
+
+### 03 Solution overview
+<details><summary><b>Open</b></summary>
+
+```mermaid
+flowchart LR
+  A[Input<br/>text / image / audio] --> B[Complexity Estimator<br/>difficulty · risk · retrieval · tool · modality]
+  B --> C[Graph Generation<br/>rule prior ⊕ LinUCB bandit → 1 of 12 pathways]
+  C --> D[Async DAG Execution<br/>LLM tiers · RAG · tools · vision · STT · verifier]
+  D --> E{Confidence Check<br/>8 calibrated signals}
+  E -- confident --> F[Answer + trace]
+  E -- low & budget left --> G[Escalate<br/>fix weakest signal] --> C
+  F -. reward = quality − cost − latency .-> C
+```
+
+**What was built:** 12 pathway templates from 11 components · async DAG executor · learned estimator · LinUCB router · calibrated confidence · cost model · FastAPI + SSE · React Flow dashboard · benchmark harness · training pipeline · 75 tests.
+
+![Dashboard: high-risk medical question on the verified pathway](docs/img/playground_medical.png)
+</details>
+
+### 04 AI
+<details><summary><b>Open</b></summary>
+
+| Technique | Where |
+|---|---|
+| GenAI, multi-tier LLMs | ALLaM 2 7B (small), gpt-oss-20b (medium), gpt-oss-120b (large), Qwen 3.8 27B (verifier), all on the Groq free tier |
+| RAG | bge-small-en-v1.5 (384-d, ONNX on CPU) + FAISS IndexFlatIP over 2490 Wikipedia passages |
+| Agents / tools | program-aided math in a sandboxed subprocess, calculator, unit and date tools |
+| Multimodal | Gemma 4 31B vision (OpenRouter), Whisper large-v3-turbo speech-to-text |
+| Learning | LinUCB bandit router, logistic estimator heads, confidence calibrator, trained on 60 train items / 217 pathway runs |
+
+![Math word problem on the tool pathway](docs/img/playground_math.png)
+</details>
+
+### 05 Impact & demo
+<details open><summary><b>Open</b></summary>
+
+| Evidence | Result |
+|---|---|
+| Live, 63 paired held-out questions | **+3.2 pts accuracy** vs always-large (82.5% vs 79.4%), at higher cost because every high-risk item is verified |
+| Replay over recorded outcomes, 100 items | **same accuracy at −9% cost**, or −2 pts at **−31% cost** |
+| Strongest category | math: 100% (tool pathway), vs 57% for small |
+
+**Demo flow:** easy query → math (tool) → multi-hop (RAG) → medical (verified) → compare mode → benchmark tab → router brain.
+
+![Benchmark tab](docs/img/tab_benchmark.png)
+</details>
+
+### AI-track checklist
+<details><summary><b>Open</b></summary>
+
+Models and providers, datasets, fine-tuning (none for the LLMs; the control plane is trained), training time (25 min of exploration + 7 s of fitting on CPU), token usage for four scenarios, p50/p95 latency, hardware (CPU only, no GPU), embeddings and vector DB, and pipeline details are all in **[docs/AI_DETAILS.md](docs/AI_DETAILS.md)**, generated from the result files.
+</details>
 
 ---
 
@@ -42,6 +122,28 @@ Input → Complexity Estimator → Model/Tool Graph Generation → Execution →
 
 ## Results
 <!-- RESULTS_TABLE -->
+| Pipeline | Accuracy | Avg latency | p50 / p95 latency | Avg cost / request | Avg tokens |
+|---|---|---|---|---|---|
+| **NeuroRoute (adaptive)** | 82.5% | 1612 ms | 1319 / 3967 ms | $0.000301 | 1174 |
+| Fixed: small model | 63.5% | 560 ms | 429 / 1110 ms | $0.000029 | 499 |
+| Fixed: large model | 79.4% | 1156 ms | 872 / 3208 ms | $0.000192 | 475 |
+| Fixed: RAG + medium | 79.4% | 1119 ms | 802 / 2356 ms | $0.000080 | 893 |
+
+Per-category accuracy:
+
+| Category | NeuroRoute (adaptive) | Fixed: small model | Fixed: large model | Fixed: RAG + medium |
+|---|---|---|---|---|
+| factual | 83% (n=12) | 83% (n=12) | 83% (n=12) | 75% (n=12) |
+| high_risk | 69% (n=13) | 54% (n=13) | 69% (n=13) | 62% (n=13) |
+| math | 100% (n=14) | 57% (n=14) | 100% (n=14) | 93% (n=14) |
+| retrieval | 55% (n=11) | 27% (n=11) | 36% (n=11) | 73% (n=11) |
+| simple | 100% (n=13) | 92% (n=13) | 100% (n=13) | 92% (n=13) |
+
+![Accuracy vs cost](eval/results/main/figures/accuracy_vs_cost.png)
+![Replay frontier](eval/results/main/figures/replay_frontier.png)
+![Accuracy by category](eval/results/main/figures/accuracy_by_category.png)
+
+Full details, including token usage per scenario and training: [docs/AI_DETAILS.md](docs/AI_DETAILS.md)
 
 ## Quick start
 ```bash
@@ -77,9 +179,9 @@ Run without any API key by setting `NEUROROUTE_PROVIDERS=ollama` and pulling `ll
 | `docs/` | architecture, AI details, API, third-party disclosure |
 
 ## Technology stack
-Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX bge-small) · scikit-learn · NumPy · React 18 · TypeScript · Vite · Tailwind · React Flow · Recharts · Docker · Hugging Face Spaces. Models: open-weight LLMs on Groq's free tier (ALLaM 2 7B, gpt-oss-20b, gpt-oss-120b, Qwen 3.8 27B, Whisper v3 turbo), Gemma 4 vision via OpenRouter, and local Ollama fallbacks. Full list with licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+Python 3.11 · FastAPI · Pydantic · httpx (async) · FAISS · fastembed (ONNX bge-small) · scikit-learn · NumPy · React 18 · TypeScript · Vite · Tailwind · React Flow · Recharts · Docker · Render / Hugging Face Spaces (free tier). Models: open-weight LLMs on Groq's free tier (ALLaM 2 7B, gpt-oss-20b, gpt-oss-120b, Qwen 3.8 27B, Whisper v3 turbo), Gemma 4 vision via OpenRouter, and local Ollama fallbacks. Full list with licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
 
 ## Submission links
 - Source: https://github.com/Aanya2175/NeuroRoute
-- Live demo: _to be added_
+- Live demo: deploy free on Render in one click with `render.yaml` (see [deploy/DEPLOY.md](deploy/DEPLOY.md))
 - Demo video: _to be added_

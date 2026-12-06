@@ -1,0 +1,9 @@
+{
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "dim": 384,
+  "n_passages": 2490,
+  "build_seconds": 174.1,
+  "source": "HotpotQA hotpotqa/hotpot_qa/distractor validation",
+  "licence": "CC BY-SA 4.0",
+  "seed": 7
+}

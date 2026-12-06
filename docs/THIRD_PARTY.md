@@ -5,13 +5,14 @@ NeuroRoute is original code. It relies on the third-party technologies listed be
 ## AI models and inference services
 | Name | Provider / licence | Used for |
 |---|---|---|
-| Llama 3.1 8B Instant | Meta (Llama 3.1 Community Licence) via Groq API (free tier) | `small` tier |
-| Llama 4 Scout 17B-16E Instruct | Meta (Llama 4 Community Licence) via Groq API | `medium` tier, `vision` |
-| Llama 3.3 70B Versatile | Meta (Llama 3.3 Community Licence) via Groq API | `large` tier |
-| Qwen3 32B | Alibaba (Apache-2.0) via Groq API | `verifier` (different model family) |
+| ALLaM 2 7B (`allam-2-7b`) | SDAIA (open weights) via Groq API, free tier | `small` tier |
+| gpt-oss-20b (`openai/gpt-oss-20b`) | OpenAI open-weight (Apache-2.0) via Groq API | `medium` tier, program-aided math |
+| gpt-oss-120b (`openai/gpt-oss-120b`) | OpenAI open-weight (Apache-2.0) via Groq API | `large` tier |
+| Qwen 3.8 27B (`qwen/qwen3.8-27b`) | Alibaba (Apache-2.0) via Groq API | `verifier` (different family from the answerers) |
 | Whisper large-v3-turbo | OpenAI (MIT) via Groq API | speech-to-text |
-| Gemini 2.5 Flash / Flash-Lite | Google, via Gemini API (free tier) | optional `verifier` / `medium` / `vision` |
-| Claude Sonnet | Anthropic API | optional `large` tier (reference cost estimate only) |
+| Gemma 4 31B IT (`google/gemma-4-31b-it:free`) | Google (Gemma licence) via OpenRouter, free tier | `vision` |
+| Nemotron 3.5 Super VL (free) | NVIDIA via OpenRouter | vision fallback |
+| Gemini 2.5 Flash / Claude Sonnet | Google / Anthropic APIs | optional tiers (not used in the reported results) |
 | Llama 3.2 1B / 3B, Qwen2.5 1.5B | Meta / Alibaba, run locally via Ollama (CPU) | local fallback for every tier |
 | BAAI/bge-small-en-v1.5 | BAAI (MIT), run via fastembed (ONNX) | sentence embeddings (retrieval + estimator) |
 
@@ -35,6 +36,8 @@ NeuroRoute is original code. It relies on the third-party technologies listed be
 | Hugging Face `datasets` | Apache-2.0 | dataset loading |
 | matplotlib, pandas | PSF / BSD | benchmark charts |
 | React, Vite, TypeScript, Tailwind CSS | MIT | dashboard |
+| pptxgenjs | MIT | presentation generation |
+| Playwright, imageio-ffmpeg | Apache-2.0 / BSD | dashboard screenshots and demo-video recording |
 | React Flow (@xyflow/react) | MIT | live pathway graph |
 | Recharts, lucide-react | MIT / ISC | charts and icons |
 | Ollama | MIT | local model serving |
@@ -42,8 +45,8 @@ NeuroRoute is original code. It relies on the third-party technologies listed be
 ## Services
 | Service | Used for |
 |---|---|
-| Groq Cloud (free tier) | hosted open-weight model inference |
-| Google AI Studio (free tier) | Gemini API |
+| Groq Cloud (free tier) | hosted open-weight model inference (LPU) |
+| OpenRouter (free tier) | vision model inference |
 | Hugging Face Spaces (free tier) | live demo hosting |
 | GitHub | source repository |
 

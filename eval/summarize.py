@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 RESULTS = Path(__file__).resolve().parent / "results"
-MODE_ORDER = ["adaptive", "fixed_small", "fixed_large", "fixed_rag", "fixed_ensemble"]
+MODE_ORDER = ["adaptive", "adaptive_eco", "fixed_small", "fixed_large", "fixed_rag", "fixed_ensemble"]
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -46,7 +46,7 @@ def mode_summary(rows: list[dict], mode: str) -> dict:
     out = {"overall": stats(rows), "per_category": {}}
     for c in sorted({r["category"] for r in rows}):
         out["per_category"][c] = stats([r for r in rows if r["category"] == c])
-    if mode == "adaptive":
+    if mode.startswith("adaptive"):
         pc: dict[str, int] = {}
         for r in rows:
             for p in r.get("pathways") or []:
@@ -69,11 +69,27 @@ def compare(a: dict, b: dict) -> dict:
     }
 
 
-def summarize(tag: str) -> dict:
+def subset_ids(split: str = "test", limit: int | None = None) -> set[str] | None:
+    """Ids of the deterministic, category-balanced benchmark subset (same as run_benchmark --limit)."""
+    if not limit:
+        return None
+    from eval.run_benchmark import load_items
+    return {i["id"] for i in load_items(split, None, limit)}
+
+
+def summarize(tag: str, limit: int | None = None, split: str = "test", paired: str | None = None) -> dict:
+    """paired=<mode>: evaluate every mode on exactly the item ids that <mode> completed (paired comparison)."""
     d = RESULTS / tag
-    summary: dict = {"tag": tag, "modes": {}}
+    ids = subset_ids(split, limit)
+    if paired:
+        pid = {r["id"] for r in load_rows(d / f"{paired}.jsonl")}
+        ids = pid if ids is None else ids & pid
+    summary: dict = {"tag": tag, "modes": {}, "subset": {"split": split, "limit": limit, "paired_with": paired,
+                                                          "n_items": len(ids) if ids is not None else None}}
     for mode in MODE_ORDER:
         rows = load_rows(d / f"{mode}.jsonl")
+        if ids is not None:
+            rows = [r for r in rows if r["id"] in ids]
         if rows:
             summary["modes"][mode] = mode_summary(rows, mode)
     if "adaptive" in summary["modes"]:
@@ -87,6 +103,11 @@ def summarize(tag: str) -> dict:
                 if c in a["per_category"]:
                     entry["per_category"][c] = compare(a["per_category"][c], st)
             comp[f"adaptive_vs_{m}"] = entry
+        if "adaptive_eco" in summary["modes"]:
+            e = summary["modes"]["adaptive_eco"]
+            for m, s in summary["modes"].items():
+                if m.startswith("fixed"):
+                    comp[f"adaptive_eco_vs_{m}"] = {"overall": compare(e["overall"], s["overall"])}
         summary["comparison"] = comp
     d.mkdir(parents=True, exist_ok=True)
     (d / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -105,5 +126,7 @@ def print_table(summary: dict) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--limit", type=int, default=None, help="restrict all modes to the balanced subset of this size")
+    ap.add_argument("--paired", default=None, help="restrict all modes to the items this mode completed")
     a = ap.parse_args()
-    print_table(summarize(a.tag))
+    print_table(summarize(a.tag, a.limit, paired=a.paired))

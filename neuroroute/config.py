@@ -57,6 +57,9 @@ CATALOG: dict[str, list[ModelSpec]] = {
     "large": [
         ModelSpec("groq", "openai/gpt-oss-120b", 0.15, 0.60, params_b=117, extra={"reasoning_effort": "medium"}),
         ModelSpec("anthropic", "claude-sonnet-5-5", 3.00, 15.00, free=False),
+        # free fallbacks if the primary's daily quota runs out
+        ModelSpec("groq", "qwen/qwen3.8-27b", 0.29, 0.59, params_b=27, extra={"reasoning_effort": "none"}),
+        ModelSpec("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free", 0.30, 1.20, params_b=550),
         ModelSpec("ollama", "llama3.2:3b", 0.06, 0.06, params_b=3.2),
     ],
     # Verifier is deliberately a *different model family* from the answering models.

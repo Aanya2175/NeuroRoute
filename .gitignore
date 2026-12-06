@@ -9,3 +9,15 @@ web/dist/
 *.log
 pip_install.log
 demo/screens/
+deck/node_modules/
+demo/video/*.webm
+scenarios.log
+demo_record.log
+server.log
+
+# media / presentation artifacts are kept out of git (deck goes to Google Drive)
+*.pptx
+~$*
+deck/assets/
+demo/video/
+*.err

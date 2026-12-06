@@ -16,6 +16,10 @@ if str(ROOT) not in sys.path:
 
 from eval.graders import grade  # noqa: E402
 from eval.summarize import MODE_ORDER, print_table, summarize  # noqa: E402
+from neuroroute.types import Budget  # noqa: E402
+
+# Named operating points of the adaptive engine (budget/confidence knobs).
+OPERATING_POINTS = {"adaptive_eco": {"target_confidence": 0.6, "max_escalations": 1}}
 
 RESULTS = Path(__file__).resolve().parent / "results"
 DATA = ROOT / "data" / "datasets" / "benchmark.jsonl"
@@ -49,13 +53,20 @@ async def run_item(engine, item: dict, mode: str) -> dict:
            "n_attempts": 0, "confidence": None, "stop_reason": None, "error": None}
     t0 = time.perf_counter()
     try:
-        resp = await engine.run(InferenceRequest(query=item["query"], mode=mode), emit=None)
+        if mode in OPERATING_POINTS:   # adaptive engine at a different operating point
+            req = InferenceRequest(query=item["query"], mode="adaptive", budget=Budget(**OPERATING_POINTS[mode]))
+        else:
+            req = InferenceRequest(query=item["query"], mode=mode)
+        resp = await engine.run(req, emit=None)
         pred = resp.answer or ""
         row.update(
             correct=int(grade(item, pred) >= 1.0 if item.get("grader") != "f1" else grade(item, pred) >= 0.5),
             prediction=pred[:300], latency_ms=float(resp.total_latency_ms), cost_usd=float(resp.total_cost_usd),
             tokens=int(resp.total_tokens), pathways=[a.graph.pathway for a in resp.attempts],
             n_attempts=len(resp.attempts), confidence=float(resp.final_confidence), stop_reason=resp.stop_reason)
+        if not pred.strip():
+            errs = [f"{x.component}: {x.error}" for a in resp.attempts for x in a.results if not x.ok]
+            row["error"] = ("empty answer; " + "; ".join(errs))[:300]
     except Exception as e:  # noqa: BLE001
         row["error"] = f"{type(e).__name__}: {e}"[:300]
         row["latency_ms"] = (time.perf_counter() - t0) * 1000
@@ -100,14 +111,14 @@ async def run_mode(engine, items, mode, out_path: Path, concurrency=2, progress=
 async def main_async(args, engine=None):
     if engine is None:
         from neuroroute.engine import Engine
-        engine = Engine()
+        engine = Engine(learn=False)   # frozen policy for evaluation
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
     cats = [c.strip() for c in args.categories.split(",")] if args.categories else None
     items = load_items(args.split, cats, args.limit, Path(args.data))
     print(f"{len(items)} items, modes={modes}, tag={args.tag}")
     for mode in modes:
         await run_mode(engine, items, mode, RESULTS / args.tag / f"{mode}.jsonl", args.concurrency)
-    s = summarize(args.tag)
+    s = summarize(args.tag, args.limit, args.split)
     print_table(s)
     return s
 

@@ -1,0 +1,71 @@
+{
+ "train_items": 60,
+ "pathway_runs": 217,
+ "exploration_seconds": 1488.2,
+ "fit_seconds": 7.45,
+ "estimator_trained": true,
+ "calibrator": {
+  "coef": {
+   "cross_model": 0.603,
+   "format": 0.8644,
+   "hedging": 0.1905,
+   "prior": 0.7906,
+   "retrieval_support": 0.2468,
+   "self_consistency": -0.4152,
+   "tool_agreement": 1.4348,
+   "verifier": 1.2575
+  },
+  "intercept": -1.121837753829579
+ },
+ "valid_runs": 217,
+ "accuracy_by_pathway": {
+  "direct_medium": {
+   "n": 19,
+   "accuracy": 0.632,
+   "avg_latency_ms": 513.3,
+   "avg_cost_usd": 3.999868421052631e-05
+  },
+  "direct_small": {
+   "n": 56,
+   "accuracy": 0.429,
+   "avg_latency_ms": 427.1,
+   "avg_cost_usd": 2.607339285714286e-05
+  },
+  "ensemble_verified": {
+   "n": 11,
+   "accuracy": 0.909,
+   "avg_latency_ms": 1288.9,
+   "avg_cost_usd": 0.0004034418181818182
+  },
+  "rag_large": {
+   "n": 30,
+   "accuracy": 0.8,
+   "avg_latency_ms": 922.7,
+   "avg_cost_usd": 0.00027675499999999995
+  },
+  "rag_medium": {
+   "n": 40,
+   "accuracy": 0.6,
+   "avg_latency_ms": 704.5,
+   "avg_cost_usd": 7.375875e-05
+  },
+  "tool_large": {
+   "n": 12,
+   "accuracy": 0.917,
+   "avg_latency_ms": 10815.6,
+   "avg_cost_usd": 0.00031497499999999994
+  },
+  "tool_medium": {
+   "n": 12,
+   "accuracy": 0.917,
+   "avg_latency_ms": 2010.0,
+   "avg_cost_usd": 9.704999999999999e-05
+  },
+  "verified_large": {
+   "n": 37,
+   "accuracy": 0.892,
+   "avg_latency_ms": 4287.0,
+   "avg_cost_usd": 0.00044495108108108105
+  }
+ }
+}

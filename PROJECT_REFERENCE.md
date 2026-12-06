@@ -51,12 +51,12 @@ Input → Complexity Estimator → Model/Tool Graph Generation → Execution →
 | High-risk | Multiple models + verification | ~2.5 s |
 
 ### Expected output (must be demonstrated)
-- [ ] E1: At least 3 computational components or models
-- [ ] E2: Dynamic routing
-- [ ] E3: Confidence estimation
-- [ ] E4: Cost and latency tracking
-- [ ] E5: Automatic escalation
-- [ ] E6: Measurable improvement over a fixed pipeline
+- [x] E1: At least 3 computational components or models (11 components, 4 LLMs + verifier + embeddings)
+- [x] E2: Dynamic routing (12 pathway templates, prior + LinUCB)
+- [x] E3: Confidence estimation (8 signals + calibrator)
+- [x] E4: Cost and latency tracking (per node/attempt/request, live cost model)
+- [x] E5: Automatic escalation (weakest-signal-aware re-planning)
+- [x] E6: Measurable improvement over a fixed pipeline (paired live benchmark vs 3 fixed pipelines + trace-driven replay frontier)
 
 ---
 
@@ -88,17 +88,17 @@ Teams may use publicly available APIs, SDKs, open-source libraries, frameworks, 
 
 | # | Deliverable | Artifact or location | Status |
 |---|---|---|---|
-| O1 | Project title | "NeuroRoute: Self-Optimizing AI Inference Architecture" | ☐ |
-| O2 | Problem statement | README + deck §02 | ☐ |
-| O3 | Solution overview | README + deck §03 | ☐ |
-| O4 | Key features | README + deck | ☐ |
-| O5 | Technology stack | README + `docs/THIRD_PARTY.md` + deck | ☐ |
-| O6 | Technical architecture or workflow | `docs/ARCHITECTURE.md` + diagram + deck §03 | ☐ |
-| O7 | GitHub/source repository | GitHub repo URL | ☐ |
-| O8 | Live demo | Hosted URL | ☐ |
-| O9 | Demo video | `demo/` (recording + script) | ☐ |
-| O10 | Project documentation | `README.md`, `docs/` | ☐ |
-| O11 | AI, model and dataset details | `docs/AI_DETAILS.md` + deck §04 and AI checklist | ☐ |
+| O1 | Project title | "NeuroRoute: Self-Optimizing AI Inference Architecture" | ✅ |
+| O2 | Problem statement | README + deck §02 | ✅ |
+| O3 | Solution overview | README + deck §03 | ✅ |
+| O4 | Key features | README + deck | ✅ |
+| O5 | Technology stack | README + `docs/THIRD_PARTY.md` + deck | ✅ |
+| O6 | Technical architecture or workflow | `docs/ARCHITECTURE.md` + diagram + deck §03 | ✅ |
+| O7 | GitHub/source repository | https://github.com/Aanya2175/NeuroRoute (user pushes: local credential is a different account) | ⏳ |
+| O8 | Live demo | Hugging Face Space (Docker), see `deploy/DEPLOY.md`; needs the user's HF account | ⏳ |
+| O9 | Demo video | `demo/video/neuroroute_demo.mp4` + `demo/DEMO_SCRIPT.md` | ✅ |
+| O10 | Project documentation | `README.md`, `docs/` | ✅ |
+| O11 | AI, model and dataset details | `docs/AI_DETAILS.md` + deck §04 and AI checklist | ✅ |
 
 ---
 
@@ -202,3 +202,11 @@ Build the deck in this order. After the five sections, add the AI-track checklis
 - [x] Deadline: 6 h
 - [x] Hosting: free tier
 - [x] GitHub: Aanya_2175 / neuroroute
+
+| 2026-12-06 | Groq lineup changed: small=allam-2-7b, medium=gpt-oss-20b, large=gpt-oss-120b, verifier=qwen3.8-27b; vision=Gemma-4 via OpenRouter | Available models |
+| 2026-12-06 | Reported latency = compute latency (critical path, rate-limit queueing excluded); budget enforced on compute latency | Fair comparison on throttled free tier |
+| 2026-12-06 | Two adaptive operating points benchmarked: default (target conf 0.75, ≤2 escalations) and eco (0.6, ≤1) | Show the quality/cost knob |
+| 2026-12-06 | gpt-oss-120b hit its free daily token quota (200K TPD) mid-benchmark: evaluation is paired on the 63 items where adaptive finished; `fixed_ensemble` and `adaptive_eco` runs blocked | Free-tier limit |
+| 2026-12-06 | Daily-quota failover: a 429 "per day" marks the model exhausted and re-resolves the tier (large → qwen3.8-27b → nemotron:free) | Keep the live demo working |
+| 2026-12-06 | Added a trace-driven replay (`eval/replay.py`): threshold sweep over recorded small/RAG/large outcomes on all 100 test items gives the cost/accuracy frontier | Honest cost evidence without new API calls |
+| 2026-12-06 | Results framing: live, +3.2 pts accuracy vs fixed large at higher cost; replay, equal accuracy at −9% cost or −2 pts at −31% cost | Report what was measured |

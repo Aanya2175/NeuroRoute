@@ -36,7 +36,7 @@ export default function Benchmark() {
   const sgn = (v: number | null, suf: string) => v == null ? '–' : `${v >= 0 ? '+' : ''}${v.toFixed(1)}${suf}`
 
   const pts = modes.map(([k, m]) => ({ mode: k, name: modeLabel(k), acc: (m.overall!.accuracy ?? 0) * 100, cost: m.overall!.avg_cost_usd ?? 0, lat: m.overall!.avg_latency_ms ?? 0, adaptive: k === 'adaptive' }))
-  const colorOf = (k: string, i: number) => k === 'adaptive' ? ACCENT : GREYS[i % GREYS.length]
+  const colorOf = (k: string, i: number) => k === 'adaptive' ? ACCENT : k === 'adaptive_eco' ? '#A78BFA' : GREYS[i % GREYS.length]
 
   const cats = Array.from(new Set(modes.flatMap(([, m]) => Object.keys(m.per_category ?? {}))))
   const catData = cats.map(c => Object.fromEntries([['cat', c], ...modes.map(([k, m]) => [k, (m.per_category?.[c]?.accuracy ?? 0) * 100])]))
@@ -60,8 +60,8 @@ export default function Benchmark() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Card><Stat label="Accuracy vs fixed large" value={sgn(accDelta, ' pp')} accent sub={`${fmtPct(adaptive?.accuracy)} vs ${fmtPct(large?.accuracy)}`} /></Card>
-        <Card><Stat label="Cost reduction" value={costRed == null ? '–' : `${costRed.toFixed(0)}%`} accent sub={`${fmtCost(adaptive?.avg_cost_usd)} vs ${fmtCost(large?.avg_cost_usd)} / req`} /></Card>
-        <Card><Stat label="Latency reduction" value={latRed == null ? '–' : `${latRed.toFixed(0)}%`} accent sub={`${fmtMs(adaptive?.avg_latency_ms)} vs ${fmtMs(large?.avg_latency_ms)}`} /></Card>
+        <Card><Stat label="Cost vs fixed large" value={costRed == null ? '–' : `${costRed >= 0 ? '−' : '+'}${Math.abs(costRed).toFixed(0)}%`} accent={costRed != null && costRed >= 0} sub={`${fmtCost(adaptive?.avg_cost_usd)} vs ${fmtCost(large?.avg_cost_usd)} / req`} /></Card>
+        <Card><Stat label="Latency vs fixed large" value={latRed == null ? '–' : `${latRed >= 0 ? '−' : '+'}${Math.abs(latRed).toFixed(0)}%`} accent={latRed != null && latRed >= 0} sub={`${fmtMs(adaptive?.avg_latency_ms)} vs ${fmtMs(large?.avg_latency_ms)}`} /></Card>
         <Card><Stat label="Escalation rate" value={fmtPct(adaptive?.escalation_rate, 0)} sub={`${adaptive?.n ?? '–'} test cases`} /></Card>
       </div>
 

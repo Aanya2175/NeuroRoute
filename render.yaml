@@ -1,0 +1,15 @@
+# One-click Render blueprint: New → Blueprint → pick this repo. Free plan, Docker runtime.
+services:
+  - type: web
+    name: neuroroute
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false        # paste your key in the Render dashboard
+      - key: OPENROUTER_API_KEY
+        sync: false        # optional: vision node
+      - key: HF_HUB_DISABLE_IMPLICIT_TOKEN
+        value: "1"

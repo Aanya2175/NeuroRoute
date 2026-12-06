@@ -19,6 +19,7 @@ from neuroroute.config import DATA_DIR, EMBED_MODEL, INDEX_DIR  # noqa: E402
 from neuroroute.embeddings import embed  # noqa: E402
 
 SEED, N_Q, N_DISTRACT = 7, 150, 350
+N_DISTRACT_USED = 100  # distractor questions whose paragraphs enter the corpus (CPU embedding budget)
 
 
 def main() -> None:
@@ -39,7 +40,7 @@ def main() -> None:
         src = "hotpotqa/hotpot_qa/distractor"
     rng = random.Random(SEED)
     idx = rng.sample(range(len(ds)), N_Q + N_DISTRACT)
-    main_idx, extra_idx = idx[:N_Q], idx[N_Q:]
+    main_idx, extra_idx = idx[:N_Q], idx[N_Q:N_Q + N_DISTRACT_USED]
     split_ids = list(range(N_Q))
     rng.shuffle(split_ids)
     train = set(split_ids[: int(0.4 * N_Q)])
@@ -64,7 +65,7 @@ def main() -> None:
                                    "text": title + ". " + "".join(sents).strip()}
     plist = list(passages.values())
     print(f"{len(plist)} passages; embedding...")
-    vecs = embed([p["title"] + ". " + p["text"] for p in plist])
+    vecs = embed([p["text"][:800] for p in plist])  # text already starts with the title
     index = faiss.IndexFlatIP(vecs.shape[1])
     index.add(vecs)
     faiss.write_index(index, str(INDEX_DIR / "faiss.index"))

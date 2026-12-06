@@ -55,9 +55,11 @@ async def python_math(node: NodeSpec, ctx: ExecContext) -> NodeResult:
         cost += r.cost_usd
         lat += r.latency_ms
         code = extract_code(r.text)
+        t_exec = time.perf_counter()
         ok, out = await _run_async(code)
+        lat += (time.perf_counter() - t_exec) * 1000   # model time (queueing excluded) + sandbox time
         if ok:
-            return _res(node, output=out, tokens_in=tin, tokens_out=tout, cost_usd=cost,
+            return _res(node, output=out, tokens_in=tin, tokens_out=tout, cost_usd=cost, latency_ms=lat,
                         model=spec.model, provider=spec.provider,
                         meta={"code": code, "retries": retries})
         err = out
@@ -66,7 +68,7 @@ async def python_math(node: NodeSpec, ctx: ExecContext) -> NodeResult:
                        {"role": "user", "content": f"That program failed with: {err}\n"
                         "Fix it and output only the corrected ```python block."}]
     return _res(node, ok=False, error=f"program failed: {err}", output="", tokens_in=tin,
-                tokens_out=tout, cost_usd=cost, model=spec.model, provider=spec.provider,
+                tokens_out=tout, cost_usd=cost, latency_ms=lat, model=spec.model, provider=spec.provider,
                 meta={"code": code, "retries": retries})
 
 

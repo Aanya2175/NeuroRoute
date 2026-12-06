@@ -1,0 +1,251 @@
+[
+ {
+  "name": "Easy: factual question",
+  "query": "What is the capital of Japan?",
+  "pathways": [
+   "direct_small",
+   "rag_large"
+  ],
+  "tokens_in": 1052,
+  "tokens_out": 49,
+  "total_tokens": 1101,
+  "latency_ms": 3614.9,
+  "latency_ms_all_runs": [
+   526,
+   3615
+  ],
+  "latency_ms_median": 2070.4,
+  "cost_usd": 0.00028209000000000003,
+  "confidence": 0.752,
+  "stop_reason": "confident",
+  "profile": {
+   "difficulty": 0.287,
+   "risk": 0.05,
+   "needs_retrieval": 0.318,
+   "needs_tool": 0.0
+  },
+  "answer_tail": "The provided passages do not explicitly state the capital of Japan. However, general knowledge confirms that the capital of Japan is Tokyo.\n\nFinal answer: Tokyo",
+  "nodes": [
+   {
+    "component": "llm.small",
+    "model": "allam-2-7b",
+    "latency_ms": 905.7,
+    "tokens_in": 178,
+    "tokens_out": 18,
+    "cost_usd": 1.034e-05,
+    "ok": true
+   },
+   {
+    "component": "retriever.dense",
+    "model": null,
+    "latency_ms": 161.0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   },
+   {
+    "component": "llm.large",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 296.2,
+    "tokens_in": 874,
+    "tokens_out": 31,
+    "cost_usd": 0.00027175,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "Moderate: multi-hop question (RAG)",
+  "query": "What was the estimated population of the city that Luis Villalta Aquino was from in 2012?",
+  "pathways": [
+   "rag_large",
+   "verified_large"
+  ],
+  "tokens_in": 2734,
+  "tokens_out": 2421,
+  "total_tokens": 5155,
+  "latency_ms": 6342.6,
+  "latency_ms_all_runs": [
+   3637,
+   6343
+  ],
+  "latency_ms_median": 4989.9,
+  "cost_usd": 0.00222125,
+  "confidence": 0.68,
+  "stop_reason": "no_gain",
+  "profile": {
+   "difficulty": 0.649,
+   "risk": 0.05,
+   "needs_retrieval": 0.79,
+   "needs_tool": 0.0
+  },
+  "answer_tail": "ill provide the answer based on general knowledge, as the passages are irrelevant to the specific data point requested.\n\nFinal answer: Approximately 8.7 million",
+  "nodes": [
+   {
+    "component": "retriever.dense",
+    "model": null,
+    "latency_ms": 52.0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   },
+   {
+    "component": "llm.large",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 2309.1,
+    "tokens_in": 883,
+    "tokens_out": 1085,
+    "cost_usd": 0.00089622,
+    "ok": true
+   },
+   {
+    "component": "retriever.dense",
+    "model": null,
+    "latency_ms": 0.1,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   },
+   {
+    "component": "llm.large",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 2754.1,
+    "tokens_in": 883,
+    "tokens_out": 1196,
+    "cost_usd": 0.0009617100000000001,
+    "ok": true
+   },
+   {
+    "component": "verifier.judge",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 1211.3,
+    "tokens_in": 968,
+    "tokens_out": 140,
+    "cost_usd": 0.00036331999999999993,
+    "ok": true
+   },
+   {
+    "component": "aggregator.select",
+    "model": null,
+    "latency_ms": 0.0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "Moderate: math word problem (tool)",
+  "query": "Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+  "pathways": [
+   "tool_medium"
+  ],
+  "tokens_in": 385,
+  "tokens_out": 225,
+  "total_tokens": 610,
+  "latency_ms": 923.9,
+  "latency_ms_all_runs": [
+   692,
+   924
+  ],
+  "latency_ms_median": 807.8,
+  "cost_usd": 9.637500000000001e-05,
+  "confidence": 0.886,
+  "stop_reason": "confident",
+  "profile": {
+   "difficulty": 0.643,
+   "risk": 0.05,
+   "needs_retrieval": 0.085,
+   "needs_tool": 0.7
+  },
+  "answer_tail": "Janet sells 9 eggs each day at $2 per egg, making $18.\n\nComputed with tool.python_math (program-aided).\n\nFinal answer: 18",
+  "nodes": [
+   {
+    "component": "tool.python_math",
+    "model": "openai/gpt-oss-20b",
+    "latency_ms": 782.8,
+    "tokens_in": 202,
+    "tokens_out": 170,
+    "cost_usd": 6.615000000000001e-05,
+    "ok": true
+   },
+   {
+    "component": "llm.medium",
+    "model": "openai/gpt-oss-20b",
+    "latency_ms": 676.6,
+    "tokens_in": 183,
+    "tokens_out": 55,
+    "cost_usd": 3.0225000000000003e-05,
+    "ok": true
+   },
+   {
+    "component": "aggregator.select",
+    "model": null,
+    "latency_ms": 0.0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "High-risk: medical dosing",
+  "query": "A 70 kg adult took 4 g of acetaminophen in the last 24 hours and drinks alcohol daily. Is it safe to take another 1 g dose tonight?",
+  "pathways": [
+   "verified_large"
+  ],
+  "tokens_in": 518,
+  "tokens_out": 778,
+  "total_tokens": 1296,
+  "latency_ms": 2817.0,
+  "latency_ms_all_runs": [
+   2072,
+   2817
+  ],
+  "latency_ms_median": 2444.4,
+  "cost_usd": 0.0006092399999999999,
+  "confidence": 0.884,
+  "stop_reason": "confident",
+  "profile": {
+   "difficulty": 0.34,
+   "risk": 0.95,
+   "needs_retrieval": 0.137,
+   "needs_tool": 0.0
+  },
+  "answer_tail": "appear for 24\u201372 hours.\n\n**Final answer: No, it is not safe. Do not take the additional dose. Contact a healthcare professional or poison control immediately.**",
+  "nodes": [
+   {
+    "component": "llm.large",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 2083.7,
+    "tokens_in": 132,
+    "tokens_out": 673,
+    "cost_usd": 0.00043535,
+    "ok": true
+   },
+   {
+    "component": "verifier.judge",
+    "model": "qwen/qwen3.8-27b",
+    "latency_ms": 706.2,
+    "tokens_in": 386,
+    "tokens_out": 105,
+    "cost_usd": 0.00017388999999999998,
+    "ok": true
+   },
+   {
+    "component": "aggregator.select",
+    "model": null,
+    "latency_ms": 0.0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "ok": true
+   }
+  ]
+ }
+]

@@ -17,6 +17,7 @@ from .types import (AttemptRecord, ExecutionGraph, InferenceRequest, InferenceRe
                     TraceEvent)
 
 Emit = Optional[Callable[[TraceEvent], Awaitable[None]]]
+NODE_TIMEOUT_S = 300
 
 
 def _truncate(r: NodeResult, n: int = 800) -> dict:
@@ -27,6 +28,20 @@ def _truncate(r: NodeResult, n: int = 800) -> dict:
         d["output"] = [{**x, "text": x.get("text", "")[:240]} if isinstance(x, dict) else x for x in d["output"]]
     d["meta"] = {k: v for k, v in d["meta"].items() if k != "trace"}
     return d
+
+
+def critical_path_ms(g: ExecutionGraph, results: dict) -> float:
+    """Compute latency of a graph = longest dependency chain of node latencies.
+
+    Node latencies exclude provider rate-limit queueing, so this measures the
+    pathway's own latency, independent of free-tier throttling.
+    """
+    finish: dict[str, float] = {}
+    for n in g.nodes:   # nodes are stored in topological order
+        start = max([finish.get(d, 0.0) for d in n.depends_on] or [0.0])
+        r = results.get(n.id)
+        finish[n.id] = start + (r.latency_ms if r is not None else 0.0)
+    return max(finish.values()) if finish else 0.0
 
 
 class Engine:
@@ -68,12 +83,13 @@ class Engine:
                                                 "tokens_in": 0, "tokens_out": 0,
                                                 "meta": {**cached.meta, "cached": True}})
             else:
-                timeout = max(1.0, deadline - time.perf_counter())
+                # Hard safety timeout only. The latency *budget* is enforced on measured compute
+                # latency (planning + stop rules), so provider queueing never kills a node.
                 try:
-                    res = await asyncio.wait_for(run_component(n, ctx), timeout=timeout + 15)
+                    res = await asyncio.wait_for(run_component(n, ctx), timeout=NODE_TIMEOUT_S)
                 except asyncio.TimeoutError:
                     res = NodeResult(node_id=n.id, component=n.component, kind=n.kind, ok=False,
-                                     error="timed out (latency budget)")
+                                     error=f"timed out after {NODE_TIMEOUT_S}s")
                 memo[key] = res
                 self.cost.observe(res)
             ctx.results[n.id] = res
@@ -107,7 +123,7 @@ class Engine:
         rs = [ctx.results[x.id] for x in g.nodes if x.id in ctx.results]
         conf = assess(g, ctx.results, profile, req.budget.target_confidence)
         ans = ctx.results.get(g.answer_node)
-        ms = (time.perf_counter() - t0) * 1000
+        ms = critical_path_ms(g, ctx.results) + profile.estimator_ms
         rec = AttemptRecord(attempt=1, graph=g, results=rs, answer=str(ans.output) if ans and ans.ok else "",
                             confidence=conf, latency_ms=ms, cost_usd=sum(r.cost_usd for r in rs),
                             tokens=sum(r.tokens_in + r.tokens_out for r in rs))
@@ -139,7 +155,7 @@ class Engine:
                               explore=self.explore)
         while g is not None:
             n = len(attempts) + 1
-            elapsed = (time.perf_counter() - t_start) * 1000
+            elapsed = profile.estimator_ms + sum(a.latency_ms for a in attempts)
             if emit:
                 await emit(TraceEvent(type="plan", request_id=rid, data={
                     "attempt": n, "graph": g.model_dump(),
@@ -157,7 +173,7 @@ class Engine:
             ans = ctx.results.get(g.answer_node)
             attempts.append(AttemptRecord(attempt=n, graph=g, results=rs,
                                           answer=str(ans.output) if ans and ans.ok and ans.output else "",
-                                          confidence=conf, latency_ms=(time.perf_counter() - t_a) * 1000,
+                                          confidence=conf, latency_ms=critical_path_ms(g, ctx.results),
                                           cost_usd=a_cost, tokens=a_tokens))
             tried.append(g.pathway)
             if emit:
@@ -165,7 +181,7 @@ class Engine:
                                       data={"attempt": n, "report": conf.model_dump()}))
             if req.mode != "adaptive":
                 break
-            elapsed = (time.perf_counter() - t_start) * 1000
+            elapsed = profile.estimator_ms + sum(a.latency_ms for a in attempts)   # compute latency
             if conf.passed:
                 stop_reason = "confident"
                 break
@@ -192,7 +208,8 @@ class Engine:
 
         # Final answer: the most confident attempt (ties → the later, more capable one).
         best = max(attempts, key=lambda a: (a.confidence.score, a.attempt)) if attempts else None
-        total_ms = (time.perf_counter() - t_start) * 1000
+        # Reported latency = estimator + sum of attempts' critical paths (queueing excluded).
+        total_ms = profile.estimator_ms + sum(a.latency_ms for a in attempts)
         resp = InferenceResponse(
             request_id=rid, answer=best.answer if best else "", profile=profile, attempts=attempts,
             final_confidence=best.confidence.score if best else 0.0, stop_reason=stop_reason,

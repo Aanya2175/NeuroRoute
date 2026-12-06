@@ -1,0 +1,13 @@
+{
+ "coef": {
+  "cross_model": 0.603,
+  "format": 0.8644,
+  "hedging": 0.1905,
+  "prior": 0.7906,
+  "retrieval_support": 0.2468,
+  "self_consistency": -0.4152,
+  "tool_agreement": 1.4348,
+  "verifier": 1.2575
+ },
+ "intercept": -1.121837753829579
+}

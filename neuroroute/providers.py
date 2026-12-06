@@ -38,6 +38,18 @@ class ProviderError(RuntimeError):
     pass
 
 
+class QuotaExhausted(ProviderError):
+    """The provider's daily quota for this model is used up; the tier fails over to its next candidate."""
+
+
+_exhausted: set[str] = set()
+
+
+def mark_exhausted(spec) -> None:
+    _exhausted.add(spec.key)
+    _resolved.clear()
+
+
 def _cost(spec: ModelSpec, tin: int, tout: int) -> float:
     return (tin * spec.price_in + tout * spec.price_out) / 1_000_000
 
@@ -58,6 +70,47 @@ def client() -> httpx.AsyncClient:
 
 # Ollama on CPU can only serve one generation efficiently at a time.
 _ollama_lock = asyncio.Semaphore(int(os.getenv("OLLAMA_CONCURRENCY", "1")))
+
+
+# ---------------------------------------------------------------- rate limiting
+# Groq free tier: ~8K tokens/minute per model (6K for allam). Pace requests client-side so
+# bursts don't exhaust retries; waiting here is queueing and is excluded from latency.
+TPM_LIMITS = {"allam-2-7b": 5500}
+DEFAULT_TPM = {"groq": 7200}
+
+
+class _TokenWindow:
+    def __init__(self, limit: int) -> None:
+        self.limit = limit
+        self.events: list[tuple[float, int]] = []
+        self.lock = asyncio.Lock()
+
+    async def acquire(self, tokens: int) -> float:
+        waited = 0.0
+        tokens = min(tokens, self.limit)
+        while True:
+            async with self.lock:
+                now = time.monotonic()
+                self.events = [(t, n) for t, n in self.events if now - t < 60]
+                used = sum(n for _, n in self.events)
+                if used + tokens <= self.limit:
+                    self.events.append((now, tokens))
+                    return waited
+                wait = 60 - (now - self.events[0][0]) + 0.05
+            await asyncio.sleep(wait)
+            waited += wait
+
+
+_windows: dict[str, _TokenWindow] = {}
+
+
+def _window(spec: ModelSpec) -> Optional[_TokenWindow]:
+    lim = TPM_LIMITS.get(spec.model, DEFAULT_TPM.get(spec.provider))
+    if not lim:
+        return None
+    if spec.model not in _windows:
+        _windows[spec.model] = _TokenWindow(lim)
+    return _windows[spec.model]
 
 
 async def chat(spec: ModelSpec, messages: list[dict], *, max_tokens: int = 512,
@@ -112,9 +165,16 @@ async def _openai_compat(spec, messages, max_tokens, temperature, image_b64, jso
         body["response_format"] = {"type": "json_object"}
     body.update(spec.extra)
     waited = 0.0
+    win = _window(spec)
+    if win is not None:   # Groq reserves prompt + the full max_tokens against tokens/minute up front
+        waited += await win.acquire(sum(len(str(m.get("content", ""))) for m in messages) // 4
+                                    + max_tokens + 50)
     for attempt in range(10):
         r = await client().post(f"{OPENAI_COMPAT_BASE[spec.provider]}/chat/completions",
                                 json=body, headers={"Authorization": f"Bearer {key}"})
+        if r.status_code == 429 and "per day" in r.text:   # daily quota gone: fail over to the next model
+            mark_exhausted(spec)
+            raise QuotaExhausted(f"{spec.provider}:{spec.model} daily quota exhausted")
         if r.status_code in (429, 503) and attempt < 9:  # free-tier rate limits (tokens/minute)
             try:
                 wait = float(r.headers.get("retry-after", 0)) or min(2 ** attempt, 20)
@@ -195,6 +255,8 @@ def _ollama_tags() -> set[str]:
 
 
 def provider_available(spec: ModelSpec) -> bool:
+    if spec.key in _exhausted:
+        return False
     if ALLOWED_PROVIDERS and spec.provider not in ALLOWED_PROVIDERS:
         return False
     if spec.provider == "ollama":

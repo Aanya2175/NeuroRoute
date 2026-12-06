@@ -11,7 +11,7 @@ from ..providers import LLMResponse, chat, resolve
 from ..types import NodeResult, NodeSpec
 from .base import ExecContext, register
 
-MAX_TOKENS = {"small": 400, "medium": 1200, "large": 2000}  # gpt-oss counts reasoning tokens
+MAX_TOKENS = {"small": 300, "medium": 1200, "large": 2000}  # gpt-oss counts reasoning tokens
 
 BASE_SYSTEM = (
     "You are a precise, helpful assistant. Think briefly, then answer. "
@@ -48,6 +48,8 @@ def _messages(node: NodeSpec, ctx: ExecContext) -> list[dict]:
     query, extra = _context_block(node, ctx)
     system = BASE_SYSTEM
     prof = ctx.profile
+    if node.component == "llm.small":
+        system += " Be concise: at most three short sentences before the final answer line."
     if prof and prof.risk >= 0.5 and prof.risk_domain:
         system += RISK_SYSTEM.format(domain=prof.risk_domain)
     user = f"{extra}\n\nQuestion: {query}" if extra else query
@@ -55,6 +57,14 @@ def _messages(node: NodeSpec, ctx: ExecContext) -> list[dict]:
 
 
 async def _llm_node(tier: str, node: NodeSpec, ctx: ExecContext) -> NodeResult:
+    res = await _llm_node_once(tier, node, ctx)
+    if not res.ok and "daily quota exhausted" in (res.error or ""):
+        res = await _llm_node_once(tier, node, ctx)   # tier now resolves to its next available model
+        res.meta["failover"] = True
+    return res
+
+
+async def _llm_node_once(tier: str, node: NodeSpec, ctx: ExecContext) -> NodeResult:
     spec = resolve(tier)
     if spec is None:
         return NodeResult(node_id=node.id, component=node.component, kind="llm", ok=False,
@@ -71,7 +81,9 @@ async def _llm_node(tier: str, node: NodeSpec, ctx: ExecContext) -> NodeResult:
     outs: list[LLMResponse] = [o for o in raw if isinstance(o, LLMResponse) and o.text]
     if not outs:
         errs = "; ".join(str(o)[:200] for o in raw if isinstance(o, Exception)) or "empty completion"
-        return NodeResult(node_id=node.id, component=node.component, kind="llm", ok=False,
+        # latency_ms=1: the failed provider calls took ~no compute; time spent queueing on rate
+        # limits is excluded everywhere, so it must not leak in through the wall-clock fallback.
+        return NodeResult(node_id=node.id, component=node.component, kind="llm", ok=False, latency_ms=1.0,
                           error=f"all samples failed: {errs}", model=spec.model, provider=spec.provider)
     finals = [extract_final(o.text) for o in outs]
     agree = sum(answers_agree(finals[0], f) for f in finals) / len(finals)
@@ -143,8 +155,14 @@ async def verifier_judge(node: NodeSpec, ctx: ExecContext) -> NodeResult:
             extra = "Reference passages:\n" + "\n".join(f"- {d['title']}: {d['text'][:400]}" for d in docs[-1].output)
     cand_txt = "\n".join(f"[{i + 1}] ({c.component}) {str(c.output)[-900:]}" for i, c in enumerate(cands))
     prompt = VERIFIER_PROMPT.format(context=extra, query=query, candidates=cand_txt)
-    out = await chat(spec, [{"role": "user", "content": prompt}], max_tokens=600, temperature=0.0,
-                     json_mode=spec.provider != "anthropic")
+    try:
+        out = await chat(spec, [{"role": "user", "content": prompt}], max_tokens=600, temperature=0.0,
+                         json_mode=spec.provider != "anthropic")
+    except Exception as e:  # quota failover for the verifier tier
+        spec = resolve("verifier")
+        if spec is None:
+            raise
+        out = await chat(spec, [{"role": "user", "content": prompt}], max_tokens=600, temperature=0.0)
     j = _parse_json(out.text) or {"best": 1, "verdict": "uncertain", "confidence": 0.5, "issues": "unparseable"}
     try:
         best = min(max(int(j.get("best", 1)), 1), len(cands))

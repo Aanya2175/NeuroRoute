@@ -1,0 +1,447 @@
+{
+  "tag": "main",
+  "modes": {
+    "adaptive": {
+      "overall": {
+        "n": 63,
+        "accuracy": 0.8253968253968254,
+        "avg_latency_ms": 1611.78253968254,
+        "p50_latency_ms": 1319.4,
+        "p95_latency_ms": 3966.79,
+        "avg_cost_usd": 0.00030088253968253963,
+        "total_cost_usd": 0.018955599999999996,
+        "avg_tokens": 1174.3650793650793,
+        "escalation_rate": 0.36507936507936506,
+        "error_rate": 0.0
+      },
+      "per_category": {
+        "factual": {
+          "n": 12,
+          "accuracy": 0.8333333333333334,
+          "avg_latency_ms": 1837.4166666666667,
+          "p50_latency_ms": 1541.75,
+          "p95_latency_ms": 3789.789999999998,
+          "avg_cost_usd": 0.0004158941666666666,
+          "total_cost_usd": 0.00499073,
+          "avg_tokens": 1658.3333333333333,
+          "escalation_rate": 0.5833333333333334,
+          "error_rate": 0.0
+        },
+        "high_risk": {
+          "n": 13,
+          "accuracy": 0.6923076923076923,
+          "avg_latency_ms": 2457.007692307692,
+          "p50_latency_ms": 1957.1,
+          "p95_latency_ms": 4351.039999999999,
+          "avg_cost_usd": 0.0004923065384615385,
+          "total_cost_usd": 0.006399985,
+          "avg_tokens": 1556.8461538461538,
+          "escalation_rate": 0.3076923076923077,
+          "error_rate": 0.0
+        },
+        "math": {
+          "n": 14,
+          "accuracy": 1.0,
+          "avg_latency_ms": 1237.6,
+          "p50_latency_ms": 890.5,
+          "p95_latency_ms": 2908.8399999999992,
+          "avg_cost_usd": 0.00020013750000000006,
+          "total_cost_usd": 0.0028019250000000007,
+          "avg_tokens": 973.3571428571429,
+          "escalation_rate": 0.14285714285714285,
+          "error_rate": 0.0
+        },
+        "retrieval": {
+          "n": 11,
+          "accuracy": 0.5454545454545454,
+          "avg_latency_ms": 1458.590909090909,
+          "p50_latency_ms": 938.2,
+          "p95_latency_ms": 3331.3500000000004,
+          "avg_cost_usd": 0.00031430727272727273,
+          "total_cost_usd": 0.00345738,
+          "avg_tokens": 1067.6363636363637,
+          "escalation_rate": 0.2727272727272727,
+          "error_rate": 0.0
+        },
+        "simple": {
+          "n": 13,
+          "accuracy": 1.0,
+          "avg_latency_ms": 1090.8692307692309,
+          "p50_latency_ms": 1086.9,
+          "p95_latency_ms": 1993.3599999999994,
+          "avg_cost_usd": 0.00010042923076923075,
+          "total_cost_usd": 0.0013055799999999998,
+          "avg_tokens": 651.9230769230769,
+          "escalation_rate": 0.5384615384615384,
+          "error_rate": 0.0
+        }
+      },
+      "pathway_counts": {
+        "verified_large": 22,
+        "ensemble_verified": 14,
+        "tool_medium": 12,
+        "rag_large": 12,
+        "rag_medium": 10,
+        "direct_large": 9,
+        "direct_small": 6,
+        "direct_medium": 5
+      }
+    },
+    "fixed_small": {
+      "overall": {
+        "n": 63,
+        "accuracy": 0.6349206349206349,
+        "avg_latency_ms": 560.3444444444445,
+        "p50_latency_ms": 429.4,
+        "p95_latency_ms": 1109.8299999999997,
+        "avg_cost_usd": 2.9276507936507944e-05,
+        "total_cost_usd": 0.0018444200000000005,
+        "avg_tokens": 498.58730158730157,
+        "escalation_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "per_category": {
+        "factual": {
+          "n": 12,
+          "accuracy": 0.8333333333333334,
+          "avg_latency_ms": 560.2833333333333,
+          "p50_latency_ms": 406.25,
+          "p95_latency_ms": 1434.014999999999,
+          "avg_cost_usd": 2.5095e-05,
+          "total_cost_usd": 0.00030114,
+          "avg_tokens": 476.0,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "high_risk": {
+          "n": 13,
+          "accuracy": 0.5384615384615384,
+          "avg_latency_ms": 538.3384615384615,
+          "p50_latency_ms": 407.0,
+          "p95_latency_ms": 1105.7599999999998,
+          "avg_cost_usd": 3.9015384615384624e-05,
+          "total_cost_usd": 0.0005072000000000001,
+          "avg_tokens": 720.7692307692307,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "math": {
+          "n": 14,
+          "accuracy": 0.5714285714285714,
+          "avg_latency_ms": 814.2928571428572,
+          "p50_latency_ms": 609.3,
+          "p95_latency_ms": 1792.5949999999993,
+          "avg_cost_usd": 4.415e-05,
+          "total_cost_usd": 0.0006181,
+          "avg_tokens": 670.4285714285714,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "retrieval": {
+          "n": 11,
+          "accuracy": 0.2727272727272727,
+          "avg_latency_ms": 418.39090909090913,
+          "p50_latency_ms": 370.9,
+          "p95_latency_ms": 770.85,
+          "avg_cost_usd": 1.9572727272727272e-05,
+          "total_cost_usd": 0.0002153,
+          "avg_tokens": 323.54545454545456,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "simple": {
+          "n": 13,
+          "accuracy": 0.9230769230769231,
+          "avg_latency_ms": 429.03846153846155,
+          "p50_latency_ms": 409.4,
+          "p95_latency_ms": 695.68,
+          "avg_cost_usd": 1.559076923076923e-05,
+          "total_cost_usd": 0.00020267999999999998,
+          "avg_tokens": 260.3076923076923,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        }
+      }
+    },
+    "fixed_large": {
+      "overall": {
+        "n": 63,
+        "accuracy": 0.7936507936507936,
+        "avg_latency_ms": 1155.5047619047614,
+        "p50_latency_ms": 872.2,
+        "p95_latency_ms": 3208.1499999999996,
+        "avg_cost_usd": 0.00019186904761904762,
+        "total_cost_usd": 0.01208775,
+        "avg_tokens": 475.3174603174603,
+        "escalation_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "per_category": {
+        "factual": {
+          "n": 12,
+          "accuracy": 0.8333333333333334,
+          "avg_latency_ms": 911.4499999999999,
+          "p50_latency_ms": 690.4,
+          "p95_latency_ms": 2101.8199999999983,
+          "avg_cost_usd": 0.000152525,
+          "total_cost_usd": 0.0018303000000000002,
+          "avg_tokens": 446.3333333333333,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "high_risk": {
+          "n": 13,
+          "accuracy": 0.6923076923076923,
+          "avg_latency_ms": 1334.369230769231,
+          "p50_latency_ms": 993.7,
+          "p95_latency_ms": 3209.0199999999973,
+          "avg_cost_usd": 0.0002611384615384615,
+          "total_cost_usd": 0.0033947999999999995,
+          "avg_tokens": 675.6923076923077,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "math": {
+          "n": 14,
+          "accuracy": 1.0,
+          "avg_latency_ms": 1218.6499999999999,
+          "p50_latency_ms": 952.75,
+          "p95_latency_ms": 2689.1549999999997,
+          "avg_cost_usd": 0.00013131428571428572,
+          "total_cost_usd": 0.0018384,
+          "avg_tokens": 361.14285714285717,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "retrieval": {
+          "n": 11,
+          "accuracy": 0.36363636363636365,
+          "avg_latency_ms": 1691.5272727272727,
+          "p50_latency_ms": 1199.5,
+          "p95_latency_ms": 4348.55,
+          "avg_cost_usd": 0.00035835,
+          "total_cost_usd": 0.00394185,
+          "avg_tokens": 702.4545454545455,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "simple": {
+          "n": 13,
+          "accuracy": 1.0,
+          "avg_latency_ms": 680.3615384615385,
+          "p50_latency_ms": 692.6,
+          "p95_latency_ms": 928.3399999999999,
+          "avg_cost_usd": 8.326153846153845e-05,
+          "total_cost_usd": 0.0010823999999999999,
+          "avg_tokens": 232.46153846153845,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        }
+      }
+    },
+    "fixed_rag": {
+      "overall": {
+        "n": 63,
+        "accuracy": 0.7936507936507936,
+        "avg_latency_ms": 1119.3761904761902,
+        "p50_latency_ms": 802.0,
+        "p95_latency_ms": 2356.22,
+        "avg_cost_usd": 8.024642857142855e-05,
+        "total_cost_usd": 0.005055524999999999,
+        "avg_tokens": 892.952380952381,
+        "escalation_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "per_category": {
+        "factual": {
+          "n": 12,
+          "accuracy": 0.75,
+          "avg_latency_ms": 1725.9333333333334,
+          "p50_latency_ms": 882.2,
+          "p95_latency_ms": 5626.504999999994,
+          "avg_cost_usd": 9.065e-05,
+          "total_cost_usd": 0.0010877999999999999,
+          "avg_tokens": 1080.6666666666667,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "high_risk": {
+          "n": 13,
+          "accuracy": 0.6153846153846154,
+          "avg_latency_ms": 1205.2076923076925,
+          "p50_latency_ms": 1154.0,
+          "p95_latency_ms": 2138.0599999999995,
+          "avg_cost_usd": 0.00010045384615384614,
+          "total_cost_usd": 0.0013058999999999998,
+          "avg_tokens": 1035.923076923077,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "math": {
+          "n": 14,
+          "accuracy": 0.9285714285714286,
+          "avg_latency_ms": 1132.0285714285715,
+          "p50_latency_ms": 846.8,
+          "p95_latency_ms": 2916.7799999999997,
+          "avg_cost_usd": 9.125357142857143e-05,
+          "total_cost_usd": 0.00127755,
+          "avg_tokens": 1015.5,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "retrieval": {
+          "n": 11,
+          "accuracy": 0.7272727272727273,
+          "avg_latency_ms": 776.4,
+          "p50_latency_ms": 699.8,
+          "p95_latency_ms": 1270.75,
+          "avg_cost_usd": 5.92840909090909e-05,
+          "total_cost_usd": 0.0006521249999999999,
+          "avg_tokens": 646.7272727272727,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "simple": {
+          "n": 13,
+          "accuracy": 0.9230769230769231,
+          "avg_latency_ms": 750.2307692307693,
+          "p50_latency_ms": 763.0,
+          "p95_latency_ms": 935.8599999999997,
+          "avg_cost_usd": 5.631923076923076e-05,
+          "total_cost_usd": 0.0007321499999999999,
+          "avg_tokens": 653.0769230769231,
+          "escalation_rate": 0.0,
+          "error_rate": 0.0
+        }
+      }
+    }
+  },
+  "subset": {
+    "split": "test",
+    "limit": null,
+    "paired_with": "adaptive",
+    "n_items": 63
+  },
+  "comparison": {
+    "adaptive_vs_fixed_small": {
+      "overall": {
+        "accuracy_delta_points": 19.047619047619047,
+        "cost_reduction_pct": -927.7268734886843,
+        "latency_reduction_pct": -187.64138837506405,
+        "tokens_reduction_pct": -135.53850561905062
+      },
+      "per_category": {
+        "factual": {
+          "accuracy_delta_points": 0.0,
+          "cost_reduction_pct": -1557.2790064421863,
+          "latency_reduction_pct": -227.9441949013892,
+          "tokens_reduction_pct": -248.3893557422969
+        },
+        "high_risk": {
+          "accuracy_delta_points": 15.384615384615385,
+          "cost_reduction_pct": -1161.826695583596,
+          "latency_reduction_pct": -356.4057498856882,
+          "tokens_reduction_pct": -115.99786552828176
+        },
+        "math": {
+          "accuracy_delta_points": 42.85714285714286,
+          "cost_reduction_pct": -353.3125707814271,
+          "latency_reduction_pct": -51.98463171375687,
+          "tokens_reduction_pct": -45.18431706797358
+        },
+        "retrieval": {
+          "accuracy_delta_points": 27.27272727272727,
+          "cost_reduction_pct": -1505.843009753832,
+          "latency_reduction_pct": -248.61916867653125,
+          "tokens_reduction_pct": -229.9803315538073
+        },
+        "simple": {
+          "accuracy_delta_points": 7.692307692307687,
+          "cost_reduction_pct": -544.1582790605881,
+          "latency_reduction_pct": -154.2590766472434,
+          "tokens_reduction_pct": -150.44326241134752
+        }
+      }
+    },
+    "adaptive_vs_fixed_large": {
+      "overall": {
+        "accuracy_delta_points": 3.1746031746031744,
+        "cost_reduction_pct": -56.816611859113536,
+        "latency_reduction_pct": -39.48731262912664,
+        "tokens_reduction_pct": -147.06962765069295
+      },
+      "per_category": {
+        "factual": {
+          "accuracy_delta_points": 0.0,
+          "cost_reduction_pct": -172.6727858820958,
+          "latency_reduction_pct": -101.59270027611684,
+          "tokens_reduction_pct": -271.545929798357
+        },
+        "high_risk": {
+          "accuracy_delta_points": 0.0,
+          "cost_reduction_pct": -88.52318251443388,
+          "latency_reduction_pct": -84.13252011898443,
+          "tokens_reduction_pct": -130.4075591985428
+        },
+        "math": {
+          "accuracy_delta_points": 0.0,
+          "cost_reduction_pct": -52.411063968668444,
+          "latency_reduction_pct": -1.5549993845648913,
+          "tokens_reduction_pct": -169.5213607594937
+        },
+        "retrieval": {
+          "accuracy_delta_points": 18.181818181818176,
+          "cost_reduction_pct": 12.290422009969939,
+          "latency_reduction_pct": 13.770771975836793,
+          "tokens_reduction_pct": -51.986540701436525
+        },
+        "simple": {
+          "accuracy_delta_points": 0.0,
+          "cost_reduction_pct": -20.618994826311894,
+          "latency_reduction_pct": -60.33669881397899,
+          "tokens_reduction_pct": -180.44341495698214
+        }
+      }
+    },
+    "adaptive_vs_fixed_rag": {
+      "overall": {
+        "accuracy_delta_points": 3.1746031746031744,
+        "cost_reduction_pct": -274.94820023637504,
+        "latency_reduction_pct": -43.989353480609296,
+        "tokens_reduction_pct": -31.514860637087587
+      },
+      "per_category": {
+        "factual": {
+          "accuracy_delta_points": 8.333333333333337,
+          "cost_reduction_pct": -358.7911380768523,
+          "latency_reduction_pct": -6.459307041600681,
+          "tokens_reduction_pct": -53.454657618753835
+        },
+        "high_risk": {
+          "accuracy_delta_points": 7.692307692307687,
+          "cost_reduction_pct": -390.0823187074049,
+          "latency_reduction_pct": -103.86591522686798,
+          "tokens_reduction_pct": -50.28588401277196
+        },
+        "math": {
+          "accuracy_delta_points": 7.14285714285714,
+          "cost_reduction_pct": -119.32018316308567,
+          "latency_reduction_pct": -9.325862547638867,
+          "tokens_reduction_pct": 4.149961313919952
+        },
+        "retrieval": {
+          "accuracy_delta_points": -18.181818181818187,
+          "cost_reduction_pct": -430.171362852214,
+          "latency_reduction_pct": -87.86590792000374,
+          "tokens_reduction_pct": -65.08293505763285
+        },
+        "simple": {
+          "accuracy_delta_points": 7.692307692307687,
+          "cost_reduction_pct": -78.32138223041726,
+          "latency_reduction_pct": -45.40449092586896,
+          "tokens_reduction_pct": 0.17667844522968734
+        }
+      }
+    }
+  }
+}

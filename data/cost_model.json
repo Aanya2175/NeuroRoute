@@ -1,0 +1,44 @@
+{
+ "llm.small": {
+  "latency_ms": 371.2119575426898,
+  "cost_usd": 1.8105530867240534e-05,
+  "tokens": 300.267940467072,
+  "n": 65
+ },
+ "llm.medium": {
+  "latency_ms": 678.7634316629023,
+  "cost_usd": 3.8791302906102526e-05,
+  "tokens": 353.79636939074754,
+  "n": 134
+ },
+ "llm.large": {
+  "latency_ms": 1091.142259808913,
+  "cost_usd": 0.00030951354167389197,
+  "tokens": 834.5990901383377,
+  "n": 145
+ },
+ "verifier.judge": {
+  "latency_ms": 518.0714668099231,
+  "cost_usd": 0.00020110296910274932,
+  "tokens": 588.6377850250387,
+  "n": 81
+ },
+ "aggregator.select": {
+  "latency_ms": 0.09830440502572586,
+  "cost_usd": 0.0,
+  "tokens": 0.0,
+  "n": 125
+ },
+ "retriever.dense": {
+  "latency_ms": 239.45766911948857,
+  "cost_usd": 0.0,
+  "tokens": 0.0,
+  "n": 174
+ },
+ "tool.python_math": {
+  "latency_ms": 935.5232367509076,
+  "cost_usd": 7.134189098246745e-05,
+  "tokens": 382.8099823490501,
+  "n": 21
+ }
+}

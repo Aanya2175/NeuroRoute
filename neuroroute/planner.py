@@ -191,7 +191,13 @@ class Planner:
             prior = LinUCBPolicy.reward(q, cost, lat)
             mean, bonus = self.policy.score(name, x, explore)
             pulls = self.policy.pulls.get(name, 0)
-            lam = min(0.7, pulls / 30)        # trust the bandit more as evidence accumulates
+            lam = min(0.85, pulls / 15)       # trust the bandit more as evidence accumulates
+            if pulls == 0 and self.policy.updates >= 50:
+                # Untested arm in a trained policy: shrink its optimistic prior toward the
+                # average learned reward, so unexplored arms don't win on priors alone.
+                tried = [self.policy.reward_sum[a] / self.policy.pulls[a] for a in self.policy.pulls
+                         if self.policy.pulls[a]]
+                mean, lam = (sum(tried) / len(tried) if tried else prior), 0.5
             score = (1 - lam) * prior + lam * mean + (bonus if explore else 0.0)
             rows.append({"pathway": name, "graph": g, "lat": lat, "cost": cost, "q": q, "prior": prior,
                          "bandit": mean, "bonus": bonus, "lam": lam, "score": score})
